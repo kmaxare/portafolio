@@ -1,0 +1,17 @@
+# Datos generales del sitio (se usan en <title>, meta description y Open Graph)
+title: "Kevin Arenas"
+description: "Diseñador UX/UI y desarrollador full stack en Lima, Perú."
+lang: es
+url: "https://kmaxare.github.io"
+baseurl: ""
+
+# Archivos de trabajo que NO deben publicarse
+exclude:
+  - CLAUDE.md
+  - .claude/
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - primer-mensaje.md
+  - iconograpy/
+  - vendor/

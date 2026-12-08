@@ -1,0 +1,121 @@
+/* =========================================================
+   BASE: estilos por defecto de las etiquetas HTML.
+   Sin clases de componentes (esas van en components.css).
+   ========================================================= */
+
+/* Reset mínimo: el ancho incluye padding y borde (más fácil de calcular) */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1, h2, h3, h4,
+p, ul, ol, figure {
+  margin: 0;
+}
+
+html {
+  /* Evita que el celular agrande el texto al girar la pantalla */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-family);
+  font-size: var(--font-body);
+  line-height: var(--line-height-body);
+  overflow-wrap: break-word; /* palabras largas no rompen el ancho */
+}
+
+/* ---------- Títulos ---------- */
+h1, h2, h3, h4 {
+  color: var(--color-text-strong);
+  font-weight: 700;
+  line-height: var(--line-height-heading);
+  text-wrap: balance; /* reparte mejor las líneas del título */
+}
+
+h1 { font-size: var(--font-h1); }
+h2 { font-size: var(--font-h2); }
+h3 { font-size: var(--font-h3); }
+h4 { font-size: var(--font-h4); font-weight: 500; }
+
+/* ---------- Enlaces ---------- */
+a {
+  color: var(--color-link);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--color-action-hover);
+}
+
+/* ---------- Imágenes ---------- */
+img,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* ---------- Foco visible ----------
+   Solo aparece al navegar con teclado (no al hacer clic). */
+:focus-visible {
+  outline: var(--stroke-2) solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+/* El <main> recibe foco desde "Saltar al contenido" sin mostrar anillo */
+main:focus {
+  outline: none;
+}
+
+/* ---------- Enlace "Saltar al contenido" ----------
+   Oculto fuera de la pantalla hasta que recibe foco con Tab. */
+.skip-link {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 100;
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--color-action);
+  color: var(--color-on-action);
+  font-weight: 500;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+  color: var(--color-on-action);
+}
+
+/* ---------- Utilidad: visible solo para lectores de pantalla ---------- */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Movimiento reducido ----------
+   Si la persona pidió menos animación en su sistema, la quitamos. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

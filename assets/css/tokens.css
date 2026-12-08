@@ -1,0 +1,106 @@
+/* =========================================================
+   TOKENS DE DISEÑO
+   Tres capas. Los componentes solo usan la capa 2 o la 3,
+   nunca colores ni medidas sueltas.
+   ========================================================= */
+
+/* ---------- Capa 1: primitivos (valores tal cual vienen de Figma) ---------- */
+:root {
+  /* Tipografía (colores de texto) */
+  --typography-100: #9B9EC3;
+  --typography-200: #686DA6;
+  --typography-300: #474A77;
+  --typography-400: #292B45;
+  --typography-500: #191A2A;
+  --typography-600: #000000;
+
+  /* Principal (verde azulado) */
+  --principal-100: #C1EBE8;
+  --principal-200: #82D8D0;
+  --principal-300: #44C4B9;
+  --principal-400: #319B92;
+  --principal-500: #236E68;
+
+  /* Secundario (naranja) */
+  --secundario-100: #FFDBB5;
+  --secundario-200: #FFB86B;
+  --secundario-300: #FF9828;
+  --secundario-400: #E37600;
+  --secundario-500: #A05300;
+
+  /* Enfocado (rojo: acciones y foco) */
+  --enfocado-100: #FABDB8;
+  --enfocado-200: #F47C72;
+  --enfocado-300: #EF4334;
+  --enfocado-400: #D11F10;
+  --enfocado-500: #93160B;
+
+  /* Neutros */
+  --neutral-000: #FFFFFF;
+  --neutral-100: #FFF8EF;
+  --neutral-200: #FFD6A1;
+
+  /* Espaciado */
+  --space-0: 2px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 48px;
+  --space-9: 64px;
+  --space-10: 96px;
+
+  /* Bordes */
+  --radius-none: 0;
+  --radius-1: 12px;
+  --radius-2: 24px;
+  --radius-full: 999px;
+  --stroke-1: 1px;
+  --stroke-2: 2px;
+
+  /* Tipografía: clamp() hace que el tamaño crezca con la pantalla
+     entre un mínimo (móvil) y un máximo (escritorio). */
+  --font-family: "Alexandria", system-ui, sans-serif;
+  --font-h1: clamp(2.125rem, 1.5rem + 2.6vw, 3.625rem); /* 34 → 58 px */
+  --font-h2: clamp(1.75rem, 1.3rem + 1.9vw, 2.5rem);    /* 28 → 40 px */
+  --font-h3: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);    /* 20 → 24 px */
+  --font-h4: 1.25rem;
+  --font-body: 1rem;
+  --font-small: 0.875rem;
+  --font-xsmall: 0.75rem; /* solo metadatos, nunca párrafos */
+  --line-height-heading: 1.25;
+  --line-height-body: 1.5;
+}
+
+/* ---------- Capa 2: semánticos (qué significa cada color) ----------
+   Todos cumplen contraste WCAG AA. */
+:root {
+  --color-bg: var(--neutral-100);
+  --color-text: var(--typography-400);        /* 13.1:1 */
+  --color-text-strong: var(--typography-500);
+  --color-text-muted: var(--typography-300);  /* 6.5:1 sobre principal-100 */
+
+  --color-action: var(--enfocado-400);        /* 5.4:1 con blanco */
+  --color-action-hover: var(--enfocado-500);
+  --color-on-action: var(--neutral-000);
+
+  --color-link: var(--enfocado-400);          /* 5.1:1 sobre el fondo */
+
+  --color-tag-bg: var(--principal-300);
+  --color-tag-text: var(--typography-500);    /* 8.1:1 */
+  --color-tag-text-soft: var(--principal-500);/* 4.7:1 sobre principal-100 */
+
+  --color-border: var(--typography-400);
+  --color-nav-active-bg: var(--typography-400);
+  --color-focus: var(--enfocado-400);
+
+  --surface-principal: var(--principal-100);
+  --surface-secundario: var(--secundario-100);
+}
+
+/* ---------- Capa 3: tokens de componente ----------
+   Se agregan en la fase 3 (--button-bg, --card-surface, ...),
+   siempre apuntando a un token semántico. */
