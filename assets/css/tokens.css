@@ -68,6 +68,7 @@
   --font-h2: clamp(1.75rem, 1.3rem + 1.9vw, 2.5rem);    /* 28 → 40 px */
   --font-h3: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);    /* 20 → 24 px */
   --font-h4: 1.25rem;
+  --font-brand: clamp(1.25rem, 1rem + 1vw, 2rem); /* nombre del header: 20 → 32 px */
   --font-body: 1rem;
   --font-small: 0.875rem;
   --font-xsmall: 0.75rem; /* solo metadatos, nunca párrafos */
@@ -105,7 +106,8 @@
    Para cambiar el ancho máximo del contenido o los márgenes
    laterales de toda la página, edita estos valores. */
 :root {
-  --container-max: 1200px;        /* ancho máximo del contenido */
+  --container-max: 1136px;        /* ancho máximo del header/footer (1072 px + márgenes), como en Figma */
+  --content-max: 952px;           /* ancho máximo de las secciones (888 px + márgenes), como en Figma */
   --gutter: var(--space-4);       /* margen lateral en celular (16 px) */
   --gutter-wide: var(--space-7);  /* margen lateral desde 768 px (32 px) */
   --header-offset: 5rem;          /* espacio que deja el header fijo al saltar a una sección */
@@ -117,7 +119,6 @@
 :root {
   /* Header */
   --header-bg: var(--color-bg);
-  --header-border: var(--color-border);
 
   /* Enlaces del menú */
   --nav-link-text: var(--color-text);
@@ -165,7 +166,8 @@
 
   /* Enlace de contacto */
   --contact-link-text: var(--color-text);
-  --contact-link-text-hover: var(--color-link);
+  --contact-link-border: var(--color-border);
+  --contact-link-bg-hover: var(--surface-principal);
 
   /* Nota de confidencialidad */
   --confidential-bg: var(--surface-secundario);
@@ -188,11 +190,15 @@
 
   /* Línea de tiempo (experiencia) */
   --timeline-line: var(--color-border);
-  --timeline-dot: var(--color-action);
+  --timeline-dot: var(--color-border);       /* punto oscuro, como en Figma */
   --timeline-dates-text: var(--color-text-muted);
 
+  /* Panel "Herramientas y métodos" */
+  --tools-panel-surface: var(--surface-principal);
+  --tools-panel-border: var(--card-border);
+
   /* Grupo de habilidades "Aprendiendo" (muted) */
-  --skill-group-muted-title: var(--color-text-muted);
+  --skill-group-muted-text: var(--color-text-muted);   /* 6.5:1 sobre el panel verde */
 
   /* Tarjeta de investigación */
   --research-card-surface: var(--surface-secundario);

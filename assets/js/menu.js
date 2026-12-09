@@ -57,3 +57,61 @@
     }
   });
 })();
+
+
+/* =========================================================
+   SECCIÓN ACTIVA EN EL MENÚ (mejora progresiva)
+
+   Marca con fondo oscuro el enlace de la sección que se ve en pantalla.
+   Solo funciona en la página principal (enlaces que empiezan con #).
+   Sin este código, el menú simplemente no marca ninguna sección.
+
+   Cómo funciona: IntersectionObserver avisa cuando una sección
+   cruza una franja horizontal en el centro de la pantalla.
+   ========================================================= */
+
+(function () {
+  // 1. Enlaces del menú que apuntan a una sección de esta misma página.
+  const links = document.querySelectorAll('#menu-principal a[href^="#"]');
+
+  // Si el navegador es muy antiguo o no hay enlaces, no hacemos nada.
+  if (!("IntersectionObserver" in window) || links.length === 0) {
+    return;
+  }
+
+  // 2. Marcar un enlace como activo y desmarcar los demás.
+  function setActive(id) {
+    links.forEach(function (link) {
+      if (link.getAttribute("href") === "#" + id) {
+        link.setAttribute("aria-current", "true");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+  }
+
+  // 3. Vigilar cada sección. rootMargin recorta la pantalla a una franja
+  //    entre el 40 % y el 50 % de su altura: la sección que pasa por ahí
+  //    es la "activa".
+  const observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        setActive(entry.target.id);
+      }
+    });
+  }, { rootMargin: "-40% 0px -50% 0px" });
+
+  // 4. Qué vigilar: las secciones del menú y también las que NO están
+  //    en el menú (como la presentación, id="inicio"). Al pasar por estas
+  //    últimas no coincide ningún enlace, así que el menú queda sin marcar.
+  links.forEach(function (link) {
+    const section = document.querySelector(link.getAttribute("href"));
+    if (section) {
+      observer.observe(section);
+    }
+  });
+
+  document.querySelectorAll("main section[id]").forEach(function (section) {
+    observer.observe(section);
+  });
+})();

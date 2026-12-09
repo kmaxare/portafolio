@@ -16,23 +16,24 @@ Cada componente: bloque HTML + bloque en `components.css` + estados `:hover`, `:
 | `button` | `label`, `href`, `variant` (`primary`·`ghost`·`outline`), `icon`, `download` | `<a>` si hay `href`. 44×44 px mínimo. En Figma: normal/pointed/select. |
 | `tag` | `label`, `variant` (`solid`·`outline`·`soft`) | Texto oscuro, nunca blanco. |
 | `section-header` | `id`, `title`, `intro` | `h2` **arriba** del contenido. |
-| `case-card` | datos del caso | Imagen, eyebrow, `h3` (título del problema), resumen, "Mi rol", tags, "Leer caso" con texto accesible único, `confidential-note` si aplica. Superficie según `accent`. |
+| `case-card` | datos del caso | Escritorio (fase 7): horizontal, imagen cuadrada a la izquierda sobresaliendo del borde. Imagen, eyebrow, `h3` (título del problema), resumen, "Mi rol", tags, "Leer caso" con texto accesible único, `confidential-note` si aplica. Superficie según `accent`. |
 | `timeline-item` | datos del cargo | Dentro de un `<ol>`. Línea y punto con `::before`, decorativos. |
-| `skill-group` | `title`, `items`, `muted` | `h4` + `<ul>`. "Aprendiendo" con `muted` (tags outline). Sin logos ni barras. |
+| `skill-group` | `title`, `items`, `muted` | `h4` + `<ul class="skill-group__list">`: texto separado por " · " (como en Figma). "Aprendiendo" con `muted`. Sin logos ni barras. |
 | `stat` | `value`, `label` | Cifra grande + etiqueta. |
 | `research-card` | datos de la investigación | Preparada para lista tipo blog futura (fecha + etiqueta). Título en `<span lang="en">` si `title_lang: en`. |
 | `game-card` | datos del juego | Más pequeña y simple que `case-card`. |
-| `contact-link` | `label`, `href`, `icon` | Texto siempre visible, también en móvil. |
+| `contact-link` | `label`, `href`, `icon` | Caja con borde, ícono + texto siempre visible, también en móvil. |
 | `confidential-note` | — | Texto fijo, contraste AA. |
 | `icon` | `name` | SVG inline copiado de `iconograpy/` (con su comentario de licencia), `aria-hidden="true"`, `fill="currentColor"`: mail, download, linkedin, github, arrow-left, arrow-right, menu, close, external. |
 
 ## Secciones
 
-- **Header:** "Kevin Arenas" (enlace, no heading) + menú con anclas `#casos`, `#experiencia`, `#investigacion`, `#contacto`. Sin subtítulo de rol.
-- **Presentación:** foto + `h1` (rol) + párrafo + "Lima, Perú · Disponible de inmediato · Presencial o remoto" + botones "Ver casos" (ghost) y "Descargar CV" (primary).
-- **Experiencia:** `h3` empleador + `<ol>` de `timeline-item` + "Herramientas y métodos": 4 `skill-group` visibles (4 col → 2×2 → 1 col). **No es carrusel.**
-- **Investigación:** `research-card`. Formas decorativas con CSS, `aria-hidden`, ocultas bajo 768 px.
-- **Contacto:** `h2` "¡Conectemos!", frase, correo grande (`mailto:`, `overflow-wrap: anywhere`), `contact-link`s.
+- **Header:** "Kevin Arenas" (enlace, no heading, grande y en negrita) + menú con anclas `#casos`, `#experiencia`, `#investigacion`, `#contacto`. Sin subtítulo de rol ni línea inferior. `menu.js` marca la sección visible con `aria-current="true"` (fondo oscuro).
+- **Presentación** (`id="inicio"`): foto **cuadrada a la izquierda** (arriba y pequeña en celular) + `h1` (rol) + párrafo + "Lima, Perú · Disponible de inmediato · Presencial o remoto" + botones "Ver casos" (ghost) y "Descargar CV" (primary).
+- **Experiencia:** `h3` empleador + `<ol>` de `timeline-item` (fechas en columna a la izquierda de la línea desde 768 px; punto oscuro) + panel "Herramientas y métodos" (`tools-panel`, fondo verde) con 4 `skill-group` apilados: a la **derecha** desde 1024 px, debajo en pantallas menores. **No es carrusel.**
+- **Investigación:** `research-card` (etiqueta en MAYÚSCULAS; dónde se presentó, alineado a la derecha al final). Formas decorativas con CSS, `aria-hidden`, ocultas bajo 768 px.
+- **Contacto:** todo **centrado**. `h2` "¡Conectemos!", frase, correo con ícono de sobre a tamaño medio (`mailto:`, `overflow-wrap: anywhere`), `contact-link`s como cajas con borde.
+- **Anchos:** header y footer `.container` (1072 px de contenido); secciones `.container--narrow` (888 px), como en Figma.
 - **Footer:** © año, "Hecho con HTML y CSS · Ver el código".
 
 ## Carrusel de casos
@@ -52,4 +53,4 @@ Cada componente: bloque HTML + bloque en `components.css` + estados `:hover`, `:
 
 ## Lo que NO se replica de Figma
 
-Colores que fallan contraste · carrusel que cambia contenido · carrusel de herramientas con logos · botones solo-ícono en móvil · rol repetido en el header · altura fija de 900 px por sección.
+Colores que fallan contraste (p. ej. el coral `enfocado-200` de los botones: usar `enfocado-400`) · carrusel que cambia contenido · carrusel de herramientas con logos · botones solo-ícono en móvil · rol repetido en el header · altura fija de 900 px por sección.

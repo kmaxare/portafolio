@@ -183,12 +183,16 @@
 
 
 /* ---------- 6. contact-link ----------
-   Ícono + texto. El texto se ve siempre, también en celular. */
+   Caja con borde: ícono + texto (como en Figma).
+   El texto se ve siempre, también en celular. */
 .contact-link {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
   min-height: 44px;             /* área táctil mínima */
+  padding: var(--space-2) var(--space-4);
+  border: var(--stroke-1) solid var(--contact-link-border);
+  border-radius: var(--radius-none);
   color: var(--contact-link-text);
   font-weight: 500;
   text-decoration: none;
@@ -199,9 +203,8 @@
 }
 
 .contact-link:hover {
-  color: var(--contact-link-text-hover);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
+  background-color: var(--contact-link-bg-hover);
+  color: var(--contact-link-text);
 }
 
 
@@ -290,24 +293,20 @@
 
 /* ---------- 10. timeline-item ----------
    Un cargo en la línea de tiempo. Va dentro de <ol class="timeline">.
-   La línea vertical (borde izquierdo) y el punto (::before) son decorativos. */
+   Celular: fechas arriba, todo a la derecha de la línea.
+   Desde 768 px: fechas en una columna a la IZQUIERDA de la línea (como en Figma).
+   La línea (borde) y el punto (::before) son decorativos.
+   Para cambiar el ancho de la columna de fechas: --timeline-dates-width. */
 .timeline {
+  --timeline-dates-width: 8rem;
   padding: 0;
   list-style: none;
 }
 
 .timeline-item {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-  padding: 0 0 var(--space-7) var(--space-6);
+  padding-left: var(--space-6);
   border-left: var(--stroke-2) solid var(--timeline-line);
-}
-
-/* El último cargo no deja espacio debajo */
-.timeline-item:last-child {
-  padding-bottom: 0;
 }
 
 /* Punto sobre la línea */
@@ -328,34 +327,74 @@
   font-weight: 500;
 }
 
-
-/* ---------- 11. skill-group ----------
-   Título + lista de tags. Sin logos ni barras de nivel.
-   Variante skill-group--muted para "Aprendiendo" (tags outline).
-   Para los 4 grupos juntos usa <div class="skill-grid">:
-   1 columna en celular → 2 desde 768 px → 4 desde 1024 px. */
-.skill-group {
+/* Cargo + descripción. El espacio inferior separa un cargo del siguiente */
+.timeline-item__content {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: var(--space-1);
+  padding-bottom: var(--space-7);
 }
 
-.skill-group--muted .skill-group__title {
-  color: var(--skill-group-muted-title);
-}
-
-.skill-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-7);
+.timeline-item:last-child .timeline-item__content {
+  padding-bottom: 0;
 }
 
 @media (min-width: 768px) {
-  .skill-grid { grid-template-columns: repeat(2, 1fr); }
+  /* Dos columnas: fechas | contenido. La línea pasa a la columna del contenido */
+  .timeline-item {
+    display: grid;
+    grid-template-columns: var(--timeline-dates-width) 1fr;
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .timeline-item__dates {
+    padding-right: var(--space-4);
+  }
+
+  .timeline-item__content {
+    padding-left: var(--space-6);
+    border-left: var(--stroke-2) solid var(--timeline-line);
+  }
+
+  /* El punto se mueve al inicio de la columna del contenido */
+  .timeline-item::before {
+    left: calc(var(--timeline-dates-width) - 5px);
+  }
 }
 
-@media (min-width: 1024px) {
-  .skill-grid { grid-template-columns: repeat(4, 1fr); }
+
+/* ---------- 11. skill-group ----------
+   Título + habilidades como texto separado por puntos
+   ("Figma · Flujos de usuario · ..."), como en Figma.
+   Sigue siendo una lista <ul> para los lectores de pantalla.
+   Sin logos ni barras de nivel.
+   Variante skill-group--muted para "Aprendiendo" (más tenue). */
+.skill-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.skill-group__list {
+  padding: 0;
+  font-size: var(--font-small);
+  list-style: none;
+}
+
+/* Cada habilidad en línea, separada por " · " */
+.skill-group__list li {
+  display: inline;
+}
+
+.skill-group__list li:not(:last-child)::after {
+  content: " · ";
+  white-space: pre;             /* conserva los espacios alrededor del punto */
+}
+
+.skill-group--muted .skill-group__title,
+.skill-group--muted .skill-group__list {
+  color: var(--skill-group-muted-text);
 }
 
 

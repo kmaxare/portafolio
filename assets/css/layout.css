@@ -9,6 +9,7 @@
      6. Secciones (espaciado común)
      7. Presentación (hero)
      8. Contacto
+     9. Experiencia
 
    Punto de quiebre único: 768 px (celular → escritorio).
    Colores y medidas: se cambian en tokens.css, no aquí.
@@ -31,6 +32,13 @@
   }
 }
 
+/* Contenedor angosto para el contenido de las secciones
+   (en Figma las secciones son más angostas que el header).
+   Uso: <div class="container container--narrow">...</div> */
+.container--narrow {
+  max-width: var(--content-max);
+}
+
 
 /* ---------- 2. Header ----------
    Fijo arriba al hacer scroll (sticky). */
@@ -39,7 +47,6 @@
   top: 0;
   z-index: 10;                  /* por encima del contenido al hacer scroll */
   background-color: var(--header-bg);
-  border-bottom: var(--stroke-1) solid var(--header-border);
 }
 
 /* Fila: nombre a la izquierda, botón/menú a la derecha.
@@ -50,7 +57,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2) var(--space-4);
-  padding-block: var(--space-3);
+  padding-block: var(--space-4);
 }
 
 /* Nombre "Kevin Arenas": enlace al inicio, no es un título */
@@ -59,7 +66,7 @@
   align-items: center;
   min-height: 44px;             /* área táctil mínima */
   color: var(--color-text-strong);
-  font-size: var(--font-h4);
+  font-size: var(--font-brand);
   font-weight: 700;
   text-decoration: none;
 }
@@ -144,7 +151,9 @@
   color: var(--nav-link-text);
 }
 
-/* Enlace activo: se marca en el HTML con aria-current="page" */
+/* Enlace activo (fondo oscuro, como en Figma).
+   En la página principal lo marca menu.js con aria-current="true"
+   según la sección que se ve en pantalla. */
 .site-nav__link[aria-current] {
   background-color: var(--nav-link-active-bg);
   color: var(--nav-link-active-text);
@@ -226,8 +235,8 @@
 
 
 /* ---------- 7. Presentación (hero) ----------
-   Celular: foto arriba (order), texto abajo.
-   Escritorio: dos columnas, texto más ancho que la foto. */
+   Celular: foto arriba, texto abajo.
+   Escritorio: foto cuadrada a la izquierda, texto a la derecha (como en Figma). */
 .hero__inner {
   display: grid;
   gap: var(--space-7);
@@ -235,7 +244,7 @@
 }
 
 .hero__media {
-  order: -1;                    /* en celular, la foto va primero */
+  order: -1;                    /* la foto va primero (arriba en celular, izquierda en escritorio) */
   max-width: 12rem;             /* en celular la foto es pequeña para que el título se vea sin hacer scroll */
 }
 
@@ -244,7 +253,7 @@
 .hero__media img,
 .hero__media .placeholder {
   width: 100%;
-  aspect-ratio: 4 / 5;          /* foto vertical; cámbialo si tu foto es cuadrada (1 / 1) */
+  aspect-ratio: 1 / 1;          /* foto cuadrada, como en Figma */
   object-fit: cover;
 }
 
@@ -272,34 +281,103 @@
 
 @media (min-width: 768px) {
   .hero__inner {
-    grid-template-columns: 3fr 2fr;  /* texto 60% · foto 40% */
-    gap: var(--space-9);
+    grid-template-columns: 16rem 1fr;  /* foto de 256 px | texto ocupa el resto */
+    gap: var(--space-7);
   }
 
   .hero__media {
-    order: 0;                   /* en escritorio vuelve a su lugar (derecha) */
     max-width: none;
   }
 }
 
 
-/* ---------- 8. Contacto ---------- */
+/* ---------- 8. Contacto ----------
+   Todo centrado, como en Figma. */
+.contact__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-6);
+  text-align: center;
+}
 
-/* Correo grande. overflow-wrap: anywhere lo parte en celular si no cabe */
+/* El encabezado de sección también centrado */
+.contact__inner .section-header {
+  align-items: center;
+  margin-bottom: 0;
+}
+
+/* Correo con ícono de sobre.
+   overflow-wrap: anywhere lo parte en celular si no cabe */
 .contact__email {
-  display: inline-block;
-  font-size: var(--font-h2);
-  font-weight: 700;
-  line-height: var(--line-height-heading);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 44px;
+  color: var(--color-text-strong);
+  font-size: var(--font-h4);
+  font-weight: 500;
+  text-decoration: none;
   overflow-wrap: anywhere;
 }
 
-/* Enlaces de contacto: en fila, bajan de línea si no caben */
+.contact__email:hover {
+  color: var(--color-text-strong);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* Enlaces (cajas con borde): en fila y centrados, bajan de línea si no caben */
 .contact__links {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2) var(--space-7);
-  margin-top: var(--space-7);
+  justify-content: center;
+  gap: var(--space-2);
   padding: 0;
   list-style: none;
+}
+
+
+/* ---------- 9. Experiencia ----------
+   Celular y tablet: línea de tiempo arriba, panel de herramientas abajo.
+   Desde 1024 px: línea de tiempo a la izquierda (2/3) y panel a la derecha (1/3),
+   como en Figma. */
+.experience__grid {
+  display: grid;
+  gap: var(--space-8);
+}
+
+/* Empleador (h3) + modalidad y fechas */
+.experience__employer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin-bottom: var(--space-6);
+}
+
+.experience__mode {
+  color: var(--color-text-muted);
+  font-size: var(--font-small);
+  font-weight: 500;
+}
+
+/* Panel "Herramientas y métodos": fondo verde con borde */
+.tools-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding: var(--space-6);
+  border: var(--stroke-1) solid var(--tools-panel-border);
+  background-color: var(--tools-panel-surface);
+}
+
+.tools-panel__title {
+  font-size: var(--font-h4);
+}
+
+@media (min-width: 1024px) {
+  .experience__grid {
+    grid-template-columns: 2fr 1fr;
+    align-items: start;
+  }
 }

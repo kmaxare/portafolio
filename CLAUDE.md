@@ -64,6 +64,7 @@ Archivo "Projects", `fileKey: pOm846Ws99Z8osvkTAt07O`, página "Page 1". Nunca m
 Escritorio: presentación `6:9144`, casos `36:24392`, experiencia `38:24686`, investigación `45:25311`, contacto `45:25493`.
 Móvil: `6:9146`, `37:24590`, `38:24757` (herramientas `45:25232`), `45:25419`, `48:25771`.
 Componentes en el frame `resources` (`6:9149`).
+El conector de Figma no logra abrir este archivo: usar las **capturas de escritorio en `referencias/`** (`one` presentación, `two` casos, `three` experiencia, `four` investigación, `five` contacto). Son referencia, no se copian los puntos de "Lo que NO se replica de Figma".
 
 ## Estado
 
