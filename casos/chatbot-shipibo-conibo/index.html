@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <!-- COPIA: head (igual en todas las páginas; cambian title, description, og:* y las rutas ../) -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>TODO: título del problema (no del sistema) · Kevin Arenas</title>
+  <meta name="description" content="TODO: 2 frases de contexto.">
+
+  <!-- Open Graph: cómo se ve el enlace al compartirlo (LinkedIn, WhatsApp...) -->
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="es_PE">
+  <meta property="og:site_name" content="Kevin Arenas">
+  <meta property="og:title" content="TODO: título del problema (no del sistema) · Kevin Arenas">
+  <meta property="og:description" content="TODO: 2 frases de contexto.">
+  <meta property="og:url" content="https://kmaxare.github.io/casos/chatbot-shipibo-conibo/">
+  <!-- TODO: og:image (imagen 1200×630 para compartir) -->
+
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+
+  <!-- Fuente: preconnect adelanta la conexión; display=swap muestra texto aunque la fuente no haya cargado -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&display=swap">
+
+  <!-- El orden importa: tokens primero porque los demás archivos los usan -->
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/layout.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+
+  <!-- JavaScript opcional. defer = se ejecuta cuando el HTML ya cargó -->
+  <script src="../../assets/js/menu.js" defer></script>
+  <!-- FIN COPIA: head -->
+</head>
+<body>
+  <!-- =====================================================
+       PLANTILLA DE CASO
+       Para crear un caso nuevo:
+         1. Copia esta carpeta completa (casos/<nuevo-slug>/).
+         2. Cambia en el <head>: <title>, description, og:* y og:url.
+         3. Cambia la cabecera: etiqueta, h1 (el problema), resumen, ficha y portada.
+         4. Si es confidencial, agrega la nota <p class="confidential-note"> arriba del h1
+            (ver casos/acompanamiento-estudiantes/).
+         5. Completa las 7 secciones y el enlace "Siguiente caso".
+         6. Agrega su tarjeta al carrusel de index.html.
+       ===================================================== -->
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <!-- COPIA: header (igual en todas las páginas; aquí los enlaces llevan
+       delante ../../index.html; "Casos" va marcado con aria-current porque estás dentro de un caso) -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+
+      <!-- Nombre: enlace al inicio de la página (#top sube hasta arriba) -->
+      <a class="site-header__name" href="../../index.html">Kevin Arenas</a>
+
+      <!-- Botón del menú en celular. Empieza oculto (hidden):
+           menu.js lo muestra. Sin JavaScript, el menú se ve completo. -->
+      <button class="menu-toggle" type="button"
+              aria-expanded="false" aria-controls="menu-principal" hidden>
+        <!-- Ícono ☰ (menú cerrado) · Font Awesome "bars" -->
+        <svg class="menu-toggle__icon menu-toggle__icon--open" viewBox="0 0 640 640" aria-hidden="true" focusable="false"><!--!Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path d="M96 160C96 142.3 110.3 128 128 128L512 128C529.7 128 544 142.3 544 160C544 177.7 529.7 192 512 192L128 192C110.3 192 96 177.7 96 160zM96 320C96 302.3 110.3 288 128 288L512 288C529.7 288 544 302.3 544 320C544 337.7 529.7 352 512 352L128 352C110.3 352 96 337.7 96 320zM544 480C544 497.7 529.7 512 512 512L128 512C110.3 512 96 497.7 96 480C96 462.3 110.3 448 128 448L512 448C529.7 448 544 462.3 544 480z"/></svg>
+        <!-- Ícono ✕ (menú abierto) · Font Awesome "xmark" -->
+        <svg class="menu-toggle__icon menu-toggle__icon--close" viewBox="0 0 640 640" aria-hidden="true" focusable="false"><!--!Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path d="M183.1 137.4C170.6 124.9 150.3 124.9 137.8 137.4C125.3 149.9 125.3 170.2 137.8 182.7L275.2 320L137.9 457.4C125.4 469.9 125.4 490.2 137.9 502.7C150.4 515.2 170.7 515.2 183.2 502.7L320.5 365.3L457.9 502.6C470.4 515.1 490.7 515.1 503.2 502.6C515.7 490.1 515.7 469.8 503.2 457.3L365.8 320L503.1 182.6C515.6 170.1 515.6 149.8 503.1 137.3C490.6 124.8 470.3 124.8 457.8 137.3L320.5 274.7L183.1 137.4z"/></svg>
+        <span>Menú</span>
+      </button>
+
+      <!-- Menú principal. Para agregar, quitar o reordenar opciones,
+           copia o mueve una línea <li>. El href debe coincidir con el id de la sección. -->
+      <nav class="site-nav" aria-label="Principal">
+        <ul class="site-nav__list" id="menu-principal">
+          <li><a class="site-nav__link" href="../../index.html#casos" aria-current="true">Casos</a></li>
+          <li><a class="site-nav__link" href="../../index.html#experiencia">Experiencia</a></li>
+          <li><a class="site-nav__link" href="../../index.html#investigacion">Investigación</a></li>
+          <li><a class="site-nav__link" href="../../index.html#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+
+    </div>
+  </header>
+  <!-- FIN COPIA: header -->
+
+  <main id="contenido" tabindex="-1">
+    <article class="container container--narrow case-page">
+
+      <!-- ===================================================
+           CABECERA DEL CASO
+           =================================================== -->
+      <header class="case-page__header">
+        <p class="case-page__eyebrow">Proyecto de curso · Maestría PUCP</p>
+        <!-- h1 = el PROBLEMA, no el nombre del sistema -->
+        <h1>TODO: título del problema (no del sistema)</h1>
+        <p class="case-page__summary">TODO: 2 frases de contexto.</p>
+
+        <!-- Ficha rápida. <dl> = lista de "dato: valor" -->
+        <dl class="case-facts">
+          <div class="case-facts__item">
+            <dt>Mi rol</dt>
+            <dd>Presentación de la información y diseño del flujo de interacción para estudiantes de primaria</dd>
+          </div>
+          <div class="case-facts__item">
+            <dt>Equipo</dt>
+            <dd>TODO</dd>
+          </div>
+          <div class="case-facts__item">
+            <dt>Duración</dt>
+            <dd>TODO</dd>
+          </div>
+          <div class="case-facts__item">
+            <dt>Plataforma</dt>
+            <dd>TODO</dd>
+          </div>
+        </dl>
+
+        <div class="case-page__cover">
+          <!-- TODO: captura REAL del prototipo: <img src="../../assets/img/casos/chatbot-cover.webp" alt="TODO" width="1200" height="750"> -->
+          <div class="placeholder">TODO: captura real del prototipo</div>
+        </div>
+      </header>
+
+      <!-- ----- Contexto y problema ----- -->
+      <section class="case-page__section" aria-labelledby="contexto">
+        <h2 id="contexto">Contexto y problema</h2>
+        <p>TODO</p>
+      </section>
+
+      <!-- ----- Mi rol, equipo y duración ----- -->
+      <section class="case-page__section" aria-labelledby="rol">
+        <h2 id="rol">Mi rol, equipo y duración</h2>
+        <p>TODO</p>
+      </section>
+
+      <!-- ----- Usuarios ----- -->
+      <section class="case-page__section" aria-labelledby="usuarios">
+        <h2 id="usuarios">Usuarios</h2>
+        <p>TODO</p>
+      </section>
+
+      <!-- ----- Flujos ----- -->
+      <section class="case-page__section" aria-labelledby="flujos">
+        <h2 id="flujos">Flujos</h2>
+        <p>TODO</p>
+        <!-- Imágenes de flujos: <img src="../../assets/img/casos/..." alt="TODO" width="..." height="..." loading="lazy"> -->
+      </section>
+
+      <!-- ----- Tres decisiones de diseño ----- -->
+      <section class="case-page__section" aria-labelledby="decisiones">
+        <h2 id="decisiones">Tres decisiones de diseño</h2>
+        <!-- Cada decisión: qué decidiste y por qué. Para agregar otra, copia un <li> -->
+        <ol class="case-decisions">
+          <li class="case-decision">
+            <h3>Decisión 1: TODO</h3>
+            <p><strong>Por qué:</strong> TODO</p>
+          </li>
+          <li class="case-decision">
+            <h3>Decisión 2: TODO</h3>
+            <p><strong>Por qué:</strong> TODO</p>
+          </li>
+          <li class="case-decision">
+            <h3>Decisión 3: TODO</h3>
+            <p><strong>Por qué:</strong> TODO</p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- ----- Solución ----- -->
+      <section class="case-page__section" aria-labelledby="solucion">
+        <h2 id="solucion">Solución</h2>
+        <p>TODO</p>
+      </section>
+
+      <!-- ----- Resultado y aprendizajes ----- -->
+      <section class="case-page__section" aria-labelledby="resultado">
+        <h2 id="resultado">Resultado y aprendizajes</h2>
+        <p>TODO</p>
+      </section>
+
+      <!-- ===================================================
+           NAVEGACIÓN FINAL
+           =================================================== -->
+      <nav class="case-nav" aria-label="Más casos">
+        <a class="button button--ghost" href="../../index.html#casos">
+          <svg class="icon" viewBox="0 0 640 640" aria-hidden="true" focusable="false"><!--!Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path d="M73.4 297.4C60.9 309.9 60.9 330.2 73.4 342.7L233.4 502.7C245.9 515.2 266.2 515.2 278.7 502.7C291.2 490.2 291.2 469.9 278.7 457.4L173.3 352L544 352C561.7 352 576 337.7 576 320C576 302.3 561.7 288 544 288L173.3 288L278.7 182.6C291.2 170.1 291.2 149.8 278.7 137.3C266.2 124.8 245.9 124.8 233.4 137.3L73.4 297.3z"/></svg>
+          Volver a casos
+        </a>
+        <a class="button button--ghost" href="../acompanamiento-estudiantes/">
+          Siguiente caso<span class="visually-hidden">: Acompañar a estudiantes en riesgo de dejar la universidad</span>
+          <svg class="icon" viewBox="0 0 640 640" aria-hidden="true" focusable="false"><!--!Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path d="M566.6 342.6C579.1 330.1 579.1 309.8 566.6 297.3L406.6 137.3C394.1 124.8 373.8 124.8 361.3 137.3C348.8 149.8 348.8 170.1 361.3 182.6L466.7 288L96 288C78.3 288 64 302.3 64 320C64 337.7 78.3 352 96 352L466.7 352L361.3 457.4C348.8 469.9 348.8 490.2 361.3 502.7C373.8 515.2 394.1 515.2 406.6 502.7L566.6 342.7z"/></svg>
+        </a>
+      </nav>
+
+    </article>
+  </main>
+
+  <!-- COPIA: footer (igual en todas las páginas).
+       Cada año: actualiza el © a mano. -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p>© 2026 Kevin Arenas</p>
+      <p>Hecho con HTML y CSS · <a href="https://github.com/kmaxare/kmaxare.github.io">Ver el código</a></p>
+    </div>
+  </footer>
+  <!-- FIN COPIA: footer -->
+</body>
+</html>

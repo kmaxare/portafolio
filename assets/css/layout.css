@@ -13,6 +13,7 @@
     10. Investigación (formas decorativas)
     11. Casos (carrusel)
     12. Otros proyectos (videojuegos)
+    13. Página de caso (casos/<slug>/index.html)
 
    Punto de quiebre único: 768 px (celular → escritorio).
    Colores y medidas: se cambian en tokens.css, no aquí.
@@ -582,4 +583,102 @@
 /* Enlace "Ver todos en itch.io" debajo de la grilla */
 .games__more {
   margin-top: var(--space-5);
+}
+
+
+/* ---------- 13. Página de caso ----------
+   Se usa en casos/<slug>/index.html.
+   Ancho angosto (container--narrow) y texto a un ancho cómodo de lectura. */
+.case-page {
+  padding-block: var(--space-8);
+}
+
+/* Cabecera: nota (si aplica), etiqueta, h1, resumen, ficha y portada */
+.case-page__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding-bottom: var(--space-7);
+}
+
+.case-page__eyebrow {
+  color: var(--color-text-muted);
+  font-size: var(--font-small);
+  font-weight: 500;
+}
+
+.case-page__summary {
+  max-width: 48rem;
+  font-size: 1.125rem;
+}
+
+/* Ficha rápida: 1 columna en celular, 2 desde 768 px */
+.case-facts {
+  display: grid;
+  gap: var(--space-4) var(--space-7);
+  margin: 0;
+  padding: var(--space-5) 0;
+  border-block: var(--stroke-1) solid var(--color-border);
+}
+
+.case-facts dt {
+  color: var(--color-text-muted);
+  font-size: var(--font-small);
+  font-weight: 700;
+}
+
+.case-facts dd {
+  margin: 0;
+}
+
+@media (min-width: 768px) {
+  .case-facts {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Portada: misma proporción 16:10 que tendrá la imagen */
+.case-page__cover img,
+.case-page__cover .placeholder {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+/* Cada una de las 7 secciones del caso */
+.case-page__section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 48rem;             /* líneas cómodas de leer */
+  padding-block: var(--space-7);
+}
+
+/* "Tres decisiones de diseño": una caja por decisión */
+.case-decisions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+
+.case-decision {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  border: var(--stroke-1) solid var(--card-border);
+  background-color: var(--surface-principal);
+}
+
+/* Navegación final: "Volver a casos" | "Siguiente caso" */
+.case-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-7);
+  padding-top: var(--space-6);
+  border-top: var(--stroke-1) solid var(--color-border);
 }
