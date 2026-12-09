@@ -73,16 +73,88 @@
   <!-- FIN COPIA: header -->
 
   <main id="contenido" tabindex="-1">
-    <!-- PROVISIONAL (fase 2): títulos de prueba para comprobar el menú
-         y el header fijo. Cada bloque se reemplaza en su fase. -->
+    <!-- ===================================================
+         SECCIÓN: Presentación
+         Celular: foto arriba, texto abajo. Escritorio: texto | foto.
+         =================================================== -->
+    <section class="section hero" aria-labelledby="presentacion-titulo">
+      <div class="container hero__inner">
+
+        <div class="hero__text">
+          <h1 id="presentacion-titulo">Diseñador UX/UI y desarrollador full stack</h1>
+          <p class="hero__intro">Más de 4 años construyendo sistemas para una universidad, con Django y Angular. En el último año asumí también el diseño UX/UI: flujos, lineamientos visuales y componentes para un equipo de 8 personas. Hoy curso la Maestría en Informática en la PUCP, donde investigo con datos educativos.</p>
+          <p class="hero__meta">Lima, Perú · Disponible de inmediato · Presencial o remoto</p>
+
+          <div class="hero__actions">
+            <a class="button button--ghost" href="#casos">
+              Ver casos
+              <svg class="icon" viewBox="0 0 640 640" aria-hidden="true" focusable="false"><!--!Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path d="M566.6 342.6C579.1 330.1 579.1 309.8 566.6 297.3L406.6 137.3C394.1 124.8 373.8 124.8 361.3 137.3C348.8 149.8 348.8 170.1 361.3 182.6L466.7 288L96 288C78.3 288 64 302.3 64 320C64 337.7 78.3 352 96 352L466.7 352L361.3 457.4C348.8 469.9 348.8 490.2 361.3 502.7C373.8 515.2 394.1 515.2 406.6 502.7L566.6 342.7z"/></svg>
+            </a>
+            <!-- TODO: subir el CV a assets/cv/Kevin-Arenas-Cancapa-CV.pdf (hasta entonces este enlace no funciona) -->
+            <a class="button button--primary" href="assets/cv/Kevin-Arenas-Cancapa-CV.pdf" download>
+              <svg class="icon" viewBox="0 0 640 640" aria-hidden="true" focusable="false"><!--!Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path d="M352 96C352 78.3 337.7 64 320 64C302.3 64 288 78.3 288 96L288 306.7L246.6 265.3C234.1 252.8 213.8 252.8 201.3 265.3C188.8 277.8 188.8 298.1 201.3 310.6L297.3 406.6C309.8 419.1 330.1 419.1 342.6 406.6L438.6 310.6C451.1 298.1 451.1 277.8 438.6 265.3C426.1 252.8 405.8 252.8 393.3 265.3L352 306.7L352 96zM160 384C124.7 384 96 412.7 96 448L96 480C96 515.3 124.7 544 160 544L480 544C515.3 544 544 515.3 544 480L544 448C544 412.7 515.3 384 480 384L433.1 384L376.5 440.6C345.3 471.8 294.6 471.8 263.4 440.6L206.9 384L160 384zM464 440C477.3 440 488 450.7 488 464C488 477.3 477.3 488 464 488C450.7 488 440 477.3 440 464C440 450.7 450.7 440 464 440z"/></svg>
+              Descargar CV
+            </a>
+          </div>
+        </div>
+
+        <div class="hero__media">
+          <!-- TODO: foto. Cuando la tengas, reemplaza el placeholder por esta línea
+               (sin loading="lazy": es lo primero que se ve; ajusta width/height a la foto real):
+               <img src="assets/img/kevin-arenas.webp" alt="Kevin Arenas Cancapa, con credencial de evento académico" width="800" height="1000"> -->
+          <div class="placeholder hero__placeholder">TODO: foto</div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PROVISIONAL: títulos de prueba para el menú. Cada uno se reemplaza en su fase. -->
     <div class="container">
-      <h1>Diseñador UX/UI y desarrollador full stack</h1>
-      <h2 id="casos" style="margin-top: 100vh">Casos</h2>
-      <h2 id="experiencia" style="margin-top: 100vh">Experiencia</h2>
-      <h2 id="investigacion" style="margin-top: 100vh">Investigación</h2>
-      <h2 id="contacto" style="margin-top: 100vh">Contacto</h2>
+      <h2 id="casos" style="margin-top: 50vh">Casos</h2>
+      <h2 id="experiencia" style="margin-top: 50vh">Experiencia</h2>
+      <h2 id="investigacion" style="margin: 50vh 0">Investigación</h2>
     </div>
     <!-- FIN PROVISIONAL -->
+
+    <!-- ===================================================
+         SECCIÓN: Contacto
+         =================================================== -->
+    <section class="section contact" id="contacto" aria-labelledby="contacto-titulo">
+      <div class="container">
+
+        <div class="section-header">
+          <h2 id="contacto-titulo">¡Conectemos!</h2>
+          <p class="section-header__intro">Busco trabajo como diseñador UX/UI, analista funcional o desarrollador full stack. Presencial en Lima o remoto.</p>
+        </div>
+
+        <!-- Correo en grande: mailto abre el programa de correo -->
+        <a class="contact__email" href="mailto:kmrincana@gmail.com">kmrincana@gmail.com</a>
+
+        <!-- Para agregar otra red, copia un <li> y cambia href, ícono y texto -->
+        <ul class="contact__links">
+          <li>
+            <a class="contact-link" href="assets/cv/Kevin-Arenas-Cancapa-CV.pdf" download>
+              <svg class="icon" viewBox="0 0 640 640" aria-hidden="true" focusable="false"><!--!Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path d="M352 96C352 78.3 337.7 64 320 64C302.3 64 288 78.3 288 96L288 306.7L246.6 265.3C234.1 252.8 213.8 252.8 201.3 265.3C188.8 277.8 188.8 298.1 201.3 310.6L297.3 406.6C309.8 419.1 330.1 419.1 342.6 406.6L438.6 310.6C451.1 298.1 451.1 277.8 438.6 265.3C426.1 252.8 405.8 252.8 393.3 265.3L352 306.7L352 96zM160 384C124.7 384 96 412.7 96 448L96 480C96 515.3 124.7 544 160 544L480 544C515.3 544 544 515.3 544 480L544 448C544 412.7 515.3 384 480 384L433.1 384L376.5 440.6C345.3 471.8 294.6 471.8 263.4 440.6L206.9 384L160 384zM464 440C477.3 440 488 450.7 488 464C488 477.3 477.3 488 464 488C450.7 488 440 477.3 440 464C440 450.7 450.7 440 464 440z"/></svg>
+              <span>Descargar CV</span>
+            </a>
+          </li>
+          <li>
+            <!-- TODO: enlace de LinkedIn -->
+            <a class="contact-link" href="TODO">
+              <svg class="icon" viewBox="0 0 640 640" aria-hidden="true" focusable="false"><!--!Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path d="M512 96L127.9 96C110.3 96 96 110.5 96 128.3L96 511.7C96 529.5 110.3 544 127.9 544L512 544C529.6 544 544 529.5 544 511.7L544 128.3C544 110.5 529.6 96 512 96zM231.4 480L165 480L165 266.2L231.5 266.2L231.5 480L231.4 480zM198.2 160C219.5 160 236.7 177.2 236.7 198.5C236.7 219.8 219.5 237 198.2 237C176.9 237 159.7 219.8 159.7 198.5C159.7 177.2 176.9 160 198.2 160zM480.3 480L413.9 480L413.9 376C413.9 351.2 413.4 319.3 379.4 319.3C344.8 319.3 339.5 346.3 339.5 374.2L339.5 480L273.1 480L273.1 266.2L336.8 266.2L336.8 295.4L337.7 295.4C346.6 278.6 368.3 260.9 400.6 260.9C467.8 260.9 480.3 305.2 480.3 362.8L480.3 480z"/></svg>
+              <span>LinkedIn</span>
+            </a>
+          </li>
+          <li>
+            <a class="contact-link" href="https://github.com/kmaxare">
+              <svg class="icon" viewBox="0 0 640 640" aria-hidden="true" focusable="false"><!--!Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path d="M280.5 426.5C214.5 418.5 168 371 168 309.5C168 284.5 177 257.5 192 239.5C185.5 223 186.5 188 194 173.5C214 171 241 181.5 257 196C276 190 296 187 320.5 187C345 187 365 190 383 195.5C398.5 181.5 426 171 446 173.5C453 187 454 222 447.5 239C463.5 258 472 283.5 472 309.5C472 371 425.5 417.5 358.5 426C375.5 437 387 461 387 488.5L387 540.5C387 555.5 399.5 564 414.5 558C505 523.5 576 433 576 321C576 179.5 461 64 319.5 64C178 64 64 179.5 64 321C64 432 134.5 524 229.5 558.5C243 563.5 256 554.5 256 541L256 501C249 504 240 506 232 506C199 506 179.5 488 165.5 454.5C160 441 154 433 142.5 431.5C136.5 431 134.5 428.5 134.5 425.5C134.5 419.5 144.5 415 154.5 415C169 415 181.5 424 194.5 442.5C204.5 457 215 463.5 227.5 463.5C240 463.5 248 459 259.5 447.5C268 439 274.5 431.5 280.5 426.5z"/></svg>
+              <span>GitHub</span>
+            </a>
+          </li>
+        </ul>
+
+      </div>
+    </section>
   </main>
 
   <!-- COPIA: footer (igual en todas las páginas).

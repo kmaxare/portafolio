@@ -6,6 +6,9 @@
      3. Menú: celular
      4. Menú: escritorio (desde 768 px)
      5. Footer
+     6. Secciones (espaciado común)
+     7. Presentación (hero)
+     8. Contacto
 
    Punto de quiebre único: 768 px (celular → escritorio).
    Colores y medidas: se cambian en tokens.css, no aquí.
@@ -178,7 +181,6 @@
 
 /* ---------- 5. Footer ---------- */
 .site-footer {
-  margin-top: var(--space-10);
   border-top: var(--stroke-1) solid var(--footer-border);
   background-color: var(--footer-bg);
   color: var(--footer-text);
@@ -206,4 +208,98 @@
     align-items: center;
     justify-content: space-between;
   }
+}
+
+
+/* ---------- 6. Secciones ----------
+   Espaciado vertical común a todas las secciones (sin altura fija).
+   Uso: <section class="section ..."> */
+.section {
+  padding-block: var(--space-8);   /* 48 px en celular */
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding-block: var(--space-10); /* 96 px en escritorio */
+  }
+}
+
+
+/* ---------- 7. Presentación (hero) ----------
+   Celular: foto arriba (order), texto abajo.
+   Escritorio: dos columnas, texto más ancho que la foto. */
+.hero__inner {
+  display: grid;
+  gap: var(--space-7);
+  align-items: center;
+}
+
+.hero__media {
+  order: -1;                    /* en celular, la foto va primero */
+  max-width: 12rem;             /* en celular la foto es pequeña para que el título se vea sin hacer scroll */
+}
+
+/* ".hero__media .placeholder" (dos clases) gana a ".placeholder" de
+   components.css, que se carga después y usa 16 / 10. */
+.hero__media img,
+.hero__media .placeholder {
+  width: 100%;
+  aspect-ratio: 4 / 5;          /* foto vertical; cámbialo si tu foto es cuadrada (1 / 1) */
+  object-fit: cover;
+}
+
+.hero__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.hero__intro {
+  max-width: 40rem;             /* líneas cómodas de leer */
+  font-size: 1.125rem;
+}
+
+.hero__meta {
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+@media (min-width: 768px) {
+  .hero__inner {
+    grid-template-columns: 3fr 2fr;  /* texto 60% · foto 40% */
+    gap: var(--space-9);
+  }
+
+  .hero__media {
+    order: 0;                   /* en escritorio vuelve a su lugar (derecha) */
+    max-width: none;
+  }
+}
+
+
+/* ---------- 8. Contacto ---------- */
+
+/* Correo grande. overflow-wrap: anywhere lo parte en celular si no cabe */
+.contact__email {
+  display: inline-block;
+  font-size: var(--font-h2);
+  font-weight: 700;
+  line-height: var(--line-height-heading);
+  overflow-wrap: anywhere;
+}
+
+/* Enlaces de contacto: en fila, bajan de línea si no caben */
+.contact__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-7);
+  margin-top: var(--space-7);
+  padding: 0;
+  list-style: none;
 }

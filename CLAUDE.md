@@ -70,7 +70,7 @@ Componentes en el frame `resources` (`6:9149`).
 - [x] 1. Andamiaje (README, index.html base, tokens, base)
 - [x] 2. Header, menú móvil y footer
 - [x] 3. Componentes base + página `catalogo/index.html` (noindex, fuera del menú)
-- [ ] 4. Presentación + Contacto
+- [x] 4. Presentación + Contacto
 - [ ] 5. Experiencia + Habilidades
 - [ ] 6. Investigación
 - [ ] 7. Casos + carrusel
