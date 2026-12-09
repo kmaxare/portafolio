@@ -12,6 +12,7 @@
      9. Experiencia
     10. Investigación (formas decorativas)
     11. Casos (carrusel)
+    12. Otros proyectos (videojuegos)
 
    Punto de quiebre único: 768 px (celular → escritorio).
    Colores y medidas: se cambian en tokens.css, no aquí.
@@ -557,4 +558,28 @@
 
 .carousel__button:disabled:hover {
   background-color: var(--carousel-button-bg);
+}
+
+
+/* ---------- 12. Otros proyectos (videojuegos) ----------
+   Grilla de game-card: 1 columna en celular → 2 desde 768 px → 3 desde 1024 px. */
+.games__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 768px) {
+  .games__grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 1024px) {
+  .games__grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* Enlace "Ver todos en itch.io" debajo de la grilla */
+.games__more {
+  margin-top: var(--space-5);
 }

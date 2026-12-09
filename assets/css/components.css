@@ -506,6 +506,7 @@
 .game-card {
   display: flex;
   flex-direction: column;
+  height: 100%;                 /* en una grilla, todas las tarjetas igual de altas */
   border: var(--stroke-1) solid var(--card-border);
   background-color: var(--game-card-bg);
 }
@@ -517,7 +518,8 @@
 .game-card__media img {
   width: 100%;
   aspect-ratio: 16 / 10;
-  object-fit: cover;
+  object-fit: cover;            /* recorta sin deformar */
+  image-rendering: pixelated;   /* los juegos son pixel art: bordes nítidos al escalar */
 }
 
 .game-card__media .placeholder {
