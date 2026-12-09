@@ -71,7 +71,7 @@
   min-height: 44px;             /* área táctil mínima */
   color: var(--color-text-strong);
   font-size: var(--font-brand);
-  font-weight: 700;
+  font-weight: var(--font-weight-heading);
   text-decoration: none;
 }
 
@@ -196,7 +196,6 @@
 
 /* ---------- 5. Footer ---------- */
 .site-footer {
-  border-top: var(--stroke-1) solid var(--footer-border);
   background-color: var(--footer-bg);
   color: var(--footer-text);
   font-size: var(--font-small);
@@ -239,6 +238,12 @@
   }
 }
 
+/* Franja de color a todo el ancho: marca un "capítulo" sin usar bordes.
+   Uso: <section class="section section--tinted"> */
+.section--tinted {
+  background-color: var(--section-tinted-bg);
+}
+
 
 /* ---------- 7. Presentación (hero) ----------
    Celular: foto arriba, texto abajo.
@@ -263,6 +268,7 @@
   width: 100%;
   aspect-ratio: 1 / 1;          /* foto cuadrada, como en Figma */
   object-fit: cover;
+  box-shadow: var(--hero-photo-shadow);  /* bloque de color desplazado detrás */
 }
 
 .hero__text {
@@ -272,7 +278,7 @@
 }
 
 .hero__intro {
-  max-width: 40rem;             /* líneas cómodas de leer */
+  max-width: var(--measure);    /* líneas cómodas de leer */
   font-size: 1.125rem;
 }
 
@@ -347,7 +353,7 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: var(--space-2);
+  gap: var(--space-3);          /* deja aire para la sombra de cada caja */
   padding: 0;
   list-style: none;
 }
@@ -373,7 +379,9 @@
 .experience__mode {
   color: var(--color-text-muted);
   font-size: var(--font-small);
-  font-weight: 500;
+  font-weight: 700;
+  letter-spacing: var(--letter-spacing-caps);
+  text-transform: uppercase;
 }
 
 /* Panel "Herramientas y métodos": fondo verde con borde */
@@ -382,7 +390,8 @@
   flex-direction: column;
   gap: var(--space-5);
   padding: var(--space-6);
-  border: var(--stroke-1) solid var(--tools-panel-border);
+  border: var(--stroke-2) solid var(--tools-panel-border);
+  box-shadow: var(--card-shadow);
   background-color: var(--tools-panel-surface);
 }
 
@@ -500,8 +509,8 @@
 
 
 /* ---------- 10. Investigación ----------
-   La tarjeta va centrada y, detrás, formas decorativas verdes
-   (como en Figma). Las formas son <span> vacíos dentro de un
+   Sección con franja naranja (section--tinted). La tarjeta va
+   centrada y, detrás, formas decorativas naranjas. Las formas son <span> vacíos dentro de un
    <div aria-hidden="true">: los lectores de pantalla las ignoran.
    En celular (menos de 768 px) las formas se ocultan.
    Para mover una forma, cambia su top/left/right/bottom;
@@ -532,7 +541,7 @@
     inset: 0;                   /* ocupa todo el bloque */
   }
 
-  /* Estilo común: todas las formas son verde claro */
+  /* Estilo común: todas las formas del mismo color */
   .shape {
     position: absolute;
     background-color: var(--research-shape);
@@ -605,7 +614,7 @@
   display: flex;
   gap: var(--space-5);
   margin: 0;
-  padding: 0 0 var(--space-4);     /* espacio para la barra de desplazamiento */
+  padding: 0 var(--space-1) var(--space-4) 0;  /* abajo: barra de desplazamiento; derecha: sombra de la última tarjeta */
   overflow-x: auto;                /* desplazamiento horizontal dentro del carrusel */
   overscroll-behavior-x: contain;  /* al llegar al final no mueve la página */
   scroll-snap-type: x mandatory;   /* "imán": siempre se detiene en una tarjeta */
@@ -647,7 +656,7 @@
   font-weight: 500;
 }
 
-/* Flechas: círculos rojos de 48 px con ícono blanco */
+/* Flechas: círculos de 48 px, color de acción con ícono blanco */
 .carousel__button {
   display: inline-flex;
   align-items: center;
@@ -719,11 +728,13 @@
 .case-page__eyebrow {
   color: var(--color-text-muted);
   font-size: var(--font-small);
-  font-weight: 500;
+  font-weight: 700;
+  letter-spacing: var(--letter-spacing-caps);
+  text-transform: uppercase;
 }
 
 .case-page__summary {
-  max-width: 48rem;
+  max-width: var(--measure);
   font-size: 1.125rem;
 }
 
@@ -740,6 +751,8 @@
   color: var(--color-text-muted);
   font-size: var(--font-small);
   font-weight: 700;
+  letter-spacing: var(--letter-spacing-caps);
+  text-transform: uppercase;
 }
 
 .case-facts dd {
@@ -765,7 +778,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
-  max-width: 48rem;             /* líneas cómodas de leer */
+  max-width: var(--measure);    /* líneas cómodas de leer */
   padding-block: var(--space-7);
 }
 
@@ -783,7 +796,8 @@
   flex-direction: column;
   gap: var(--space-2);
   padding: var(--space-5);
-  border: var(--stroke-1) solid var(--card-border);
+  border: var(--stroke-2) solid var(--card-border);
+  box-shadow: var(--card-shadow);
   background-color: var(--surface-principal);
 }
 

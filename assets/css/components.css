@@ -39,7 +39,9 @@
 /* ---------- 2. button ----------
    <a> si lleva a otra página o archivo, <button> si hace una acción.
    Variantes: button--primary · button--ghost · button--outline
-   Estados de Figma: normal = reposo · pointed = :hover · select = :active */
+   primary y outline: borde de 2 px + sombra dura.
+     :hover  → se levanta (sombra más larga)
+     :active → se hunde (sin sombra), como un botón físico */
 .button {
   display: inline-flex;
   align-items: center;
@@ -47,8 +49,8 @@
   gap: var(--space-2);          /* espacio entre ícono y texto */
   min-height: 44px;             /* área táctil mínima */
   padding: var(--space-3) var(--space-6);
-  border: var(--stroke-1) solid transparent;
-  border-radius: var(--radius-none);  /* esquinas rectas, como en Figma */
+  border: var(--stroke-2) solid transparent;
+  border-radius: var(--radius-none);  /* esquinas rectas */
   background: none;
   font: inherit;
   font-weight: 700;
@@ -56,12 +58,30 @@
   cursor: pointer;
 }
 
-/* Al presionar (estado "select" de Figma): se hunde 1 px */
-.button:active {
-  transform: translateY(1px);
+/* Sombra dura: compartida por los botones con borde y contact-link */
+.button--primary,
+.button--outline,
+.contact-link {
+  border-color: var(--interactive-border);
+  box-shadow: var(--shadow-hard);
+  transition: transform 0.15s, box-shadow 0.15s;
 }
 
-/* primary: fondo rojo, texto blanco */
+.button--primary:hover,
+.button--outline:hover,
+.contact-link:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-hard-hover);
+}
+
+.button--primary:active,
+.button--outline:active,
+.contact-link:active {
+  transform: translate(var(--space-1), var(--space-1));
+  box-shadow: none;
+}
+
+/* primary: fondo verde azulado oscuro, texto blanco */
 .button--primary {
   background-color: var(--button-primary-bg);
   color: var(--button-primary-text);
@@ -142,7 +162,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
-  max-width: 48rem;             /* líneas no demasiado largas para leer */
+  max-width: var(--measure);    /* líneas no demasiado largas para leer */
   margin-bottom: var(--space-7);
 }
 
@@ -163,7 +183,8 @@
 .stat__value {
   color: var(--stat-value-text);
   font-size: var(--font-h2);
-  font-weight: 700;
+  font-weight: var(--font-weight-heading);
+  font-variant-numeric: tabular-nums;  /* los números se alinean */
   line-height: var(--line-height-heading);
 }
 
@@ -183,7 +204,7 @@
 
 
 /* ---------- 6. contact-link ----------
-   Caja con borde: ícono + texto (como en Figma).
+   Caja con borde y sombra dura (ver button): ícono + texto.
    En celular solo el ícono: el texto lleva .visually-hidden-mobile
    (no se ve, pero el lector de pantalla lo lee). */
 .contact-link {
@@ -195,7 +216,7 @@
   min-width: 44px;              /* área táctil mínima 44 × 44 */
   min-height: 44px;
   padding: var(--space-2) var(--space-4);
-  border: var(--stroke-1) solid var(--contact-link-border);
+  border: var(--stroke-2) solid var(--contact-link-border);
   border-radius: var(--radius-none);
   color: var(--contact-link-text);
   font-weight: 500;
@@ -264,7 +285,8 @@
   z-index: 1;                      /* la imagen queda encima del fondo */
   width: var(--case-card-media-size);
   margin: 0 0 calc(var(--case-card-media-size) / -2) var(--space-6);
-  border: var(--stroke-1) solid var(--card-border);
+  border: var(--stroke-2) solid var(--card-border);
+  box-shadow: var(--card-shadow);
   background-color: var(--color-bg);   /* fondo del placeholder mientras no hay imagen */
 }
 
@@ -285,14 +307,17 @@
   padding: var(--space-6);
   /* arriba deja espacio para la mitad de la imagen que está encima */
   padding-top: calc(var(--case-card-media-size) / 2 + var(--space-5));
-  border: var(--stroke-1) solid var(--card-border);
+  border: var(--stroke-2) solid var(--card-border);
+  box-shadow: var(--card-shadow);
   background-color: var(--case-card-surface);
 }
 
 .case-card__eyebrow {
   color: var(--card-eyebrow-text);
   font-size: var(--font-small);
-  font-weight: 500;
+  font-weight: 700;
+  letter-spacing: var(--letter-spacing-caps);
+  text-transform: uppercase;
 }
 
 /* "Mi rol:" en negrita, el resto normal */
@@ -374,7 +399,9 @@
 .timeline-item__dates {
   color: var(--timeline-dates-text);
   font-size: var(--font-small);
-  font-weight: 500;
+  font-weight: 700;
+  letter-spacing: var(--letter-spacing-caps);
+  text-transform: uppercase;
 }
 
 /* Cargo + descripción. El espacio inferior separa un cargo del siguiente */
@@ -458,7 +485,8 @@
   flex-direction: column;
   gap: var(--space-5);
   padding: var(--space-6);
-  border: var(--stroke-1) solid var(--card-border);
+  border: var(--stroke-2) solid var(--card-border);
+  box-shadow: var(--card-shadow);
   background-color: var(--research-card-surface);
 }
 
@@ -473,7 +501,7 @@
   color: var(--color-text-strong);
   font-size: 1.125rem;
   font-weight: 700;
-  letter-spacing: 0.02em;
+  letter-spacing: var(--letter-spacing-caps);
   text-transform: uppercase;    /* el HTML sigue en minúsculas: se lee normal */
 }
 
@@ -514,12 +542,13 @@
   display: flex;
   flex-direction: column;
   height: 100%;                 /* en una grilla, todas las tarjetas igual de altas */
-  border: var(--stroke-1) solid var(--card-border);
+  border: var(--stroke-2) solid var(--card-border);
+  box-shadow: var(--card-shadow);
   background-color: var(--game-card-bg);
 }
 
 .game-card__media {
-  border-bottom: var(--stroke-1) solid var(--card-border);
+  border-bottom: var(--stroke-2) solid var(--card-border);
 }
 
 .game-card__media img {

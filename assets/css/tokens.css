@@ -38,7 +38,6 @@
   /* Neutros */
   --neutral-000: #FFFFFF;
   --neutral-100: #FFF8EF;
-  --neutral-200: #FFD6A1;
 
   /* Espaciado */
   --space-0: 2px;
@@ -53,10 +52,8 @@
   --space-9: 64px;
   --space-10: 96px;
 
-  /* Bordes */
+  /* Bordes. Regla: todo recto (0), salvo tags y círculos (full). */
   --radius-none: 0;
-  --radius-1: 12px;
-  --radius-2: 24px;
   --radius-full: 999px;
   --stroke-1: 1px;
   --stroke-2: 2px;
@@ -64,31 +61,41 @@
   /* Tipografía: clamp() hace que el tamaño crezca con la pantalla
      entre un mínimo (móvil) y un máximo (escritorio). */
   --font-family: "Manrope", system-ui, sans-serif;
-  --font-h1: clamp(2.125rem, 1.5rem + 2.6vw, 3.625rem); /* 34 → 58 px */
+  --font-h1: clamp(2.125rem, 1.7rem + 1.8vw, 3rem);     /* 34 → 48 px */
   --font-h2: clamp(1.75rem, 1.3rem + 1.9vw, 2.5rem);    /* 28 → 40 px */
   --font-h3: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);    /* 20 → 24 px */
   --font-h4: 1.25rem;
-  --font-brand: clamp(1.75rem, 1.5rem + 1vw, 2rem); /* nombre del header: 28 → 32 px */
+  --font-brand: 1.25rem; /* nombre del header: 20 px, no compite con los títulos */
   --font-body: 1rem;
   --font-small: 0.875rem;
   --font-xsmall: 0.75rem; /* solo metadatos, nunca párrafos */
+  --font-weight-heading: 800;       /* títulos: Manrope ExtraBold */
+  --letter-spacing-heading: -0.02em; /* títulos grandes un poco más juntos */
+  --letter-spacing-caps: 0.08em;     /* etiquetas en MAYÚSCULAS, más aireadas */
   --line-height-heading: 1.25;
-  --line-height-body: 1.5;
+  --line-height-body: 1.6;
+  --measure: 65ch;                   /* ancho máximo cómodo para leer un párrafo */
 }
 
 /* ---------- Capa 2: semánticos (qué significa cada color) ----------
-   Todos cumplen contraste WCAG AA. */
+   Todos cumplen contraste WCAG AA.
+
+   Un significado por color:
+     verde azulado → diseño y producto + acciones (botones, enlaces)
+     naranja       → datos e investigación
+     azul oscuro   → texto y estructura (títulos, bordes, sombras)
+     rojo          → solo el anillo de foco del teclado */
 :root {
   --color-bg: var(--neutral-100);
   --color-text: var(--typography-400);        /* 13.1:1 */
   --color-text-strong: var(--typography-500);
   --color-text-muted: var(--typography-300);  /* 6.5:1 sobre principal-100 */
 
-  --color-action: var(--enfocado-400);        /* 5.4:1 con blanco */
-  --color-action-hover: var(--enfocado-500);
+  --color-action: var(--principal-500);       /* 6:1 con blanco */
+  --color-action-hover: var(--typography-400);
   --color-on-action: var(--neutral-000);
 
-  --color-link: var(--enfocado-400);          /* 5.1:1 sobre el fondo */
+  --color-link: var(--principal-500);         /* 5.8:1 sobre el fondo, 4.6:1 o más sobre las tarjetas de color */
 
   --color-tag-bg: var(--principal-300);
   --color-tag-text: var(--typography-500);    /* 8.1:1 */
@@ -96,10 +103,15 @@
 
   --color-border: var(--typography-400);
   --color-nav-active-bg: var(--typography-400);
-  --color-focus: var(--enfocado-400);
+  --color-focus: var(--enfocado-400);         /* el único uso del rojo */
 
-  --surface-principal: var(--principal-100);
-  --surface-secundario: var(--secundario-100);
+  --surface-principal: var(--principal-100);  /* diseño y producto */
+  --surface-secundario: var(--secundario-100);/* datos e investigación */
+
+  /* Sombra dura (sin difuminar), del color de los bordes.
+     Reposo: 4 px · al pasar el mouse: 6 px (el elemento "se levanta"). */
+  --shadow-hard: var(--space-1) var(--space-1) 0 var(--color-border);
+  --shadow-hard-hover: 6px 6px 0 var(--color-border);
 }
 
 /* ---------- Medidas de estructura ----------
@@ -131,8 +143,10 @@
 
   /* Footer */
   --footer-bg: var(--color-bg);
-  --footer-border: var(--color-border);
   --footer-text: var(--color-text-muted);
+
+  /* Botones y cajas que se pueden clicar: borde de 2 px + sombra dura */
+  --interactive-border: var(--color-border);
 
   /* Botón primary (acción principal: "Descargar CV") */
   --button-primary-bg: var(--color-action);
@@ -173,8 +187,9 @@
   --confidential-text: var(--color-text);
   --confidential-border: var(--color-border);
 
-  /* Tarjetas en general */
+  /* Tarjetas en general: borde de 2 px + sombra dura */
   --card-border: var(--color-border);
+  --card-shadow: var(--shadow-hard);
   --card-eyebrow-text: var(--color-text-muted);   /* 6.4:1 o más en ambos fondos */
 
   /* Imagen pendiente (recuadro "TODO: imagen") */
@@ -184,8 +199,6 @@
   /* Tarjeta de caso: el fondo depende del caso (accent) */
   --case-card-surface-principal: var(--surface-principal);
   --case-card-surface-secundario: var(--surface-secundario);
-  /* Ojo: sobre estos fondos el rojo de enlace NO llega a 4.5:1.
-     Por eso "Leer caso" es un botón primary (blanco sobre rojo). */
 
   /* Línea de tiempo (experiencia) */
   --timeline-line: var(--color-border);
@@ -196,17 +209,23 @@
   --tools-panel-surface: var(--surface-principal);
   --tools-panel-border: var(--card-border);
 
-  /* Esferas y botón de pausa del carrusel de herramientas */
+  /* Esferas y botón de pausa del carrusel de herramientas (color de acción) */
   --tools-dot: var(--color-action);
 
   /* Grupo de habilidades "Aprendiendo" (muted) */
   --skill-group-muted-text: var(--color-text-muted);   /* 6.5:1 sobre el panel verde */
 
-  /* Tarjeta de investigación */
-  --research-card-surface: var(--surface-secundario);
-  --research-shape: var(--surface-principal);   /* formas decorativas de fondo */
+  /* Sección con franja de color a todo el ancho (Investigación = naranja) */
+  --section-tinted-bg: var(--surface-secundario);
 
-  /* Flechas del carrusel de casos (círculos rojos, como en Figma) */
+  /* Tarjeta de investigación: crema sobre la franja naranja */
+  --research-card-surface: var(--color-bg);
+  --research-shape: var(--secundario-200);      /* formas decorativas (no son texto) */
+
+  /* Foto de la presentación: bloque verde desplazado detrás (eco de las formas) */
+  --hero-photo-shadow: var(--space-3) var(--space-3) 0 var(--principal-300);
+
+  /* Flechas del carrusel de casos (círculos del color de acción) */
   --carousel-button-bg: var(--color-action);
   --carousel-button-bg-hover: var(--color-action-hover);
   --carousel-button-icon: var(--color-on-action);
