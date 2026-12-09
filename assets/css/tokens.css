@@ -204,6 +204,12 @@
   --research-card-surface: var(--surface-secundario);
   --research-shape: var(--surface-principal);   /* formas decorativas de fondo */
 
+  /* Flechas del carrusel de casos (círculos rojos, como en Figma) */
+  --carousel-button-bg: var(--color-action);
+  --carousel-button-bg-hover: var(--color-action-hover);
+  --carousel-button-icon: var(--color-on-action);
+  --carousel-status-text: var(--color-text-muted);
+
   /* Tarjeta de videojuego */
   --game-card-bg: var(--color-bg);
 }

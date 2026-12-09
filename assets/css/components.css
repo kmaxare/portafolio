@@ -236,41 +236,47 @@
 
 
 /* ---------- 9. case-card ----------
-   Tarjeta de caso de estudio: imagen arriba, texto abajo.
+   Tarjeta de caso de estudio.
+   Celular y tablet: imagen arriba, texto abajo.
+   Desde 1024 px: imagen cuadrada a la izquierda que SOBRESALE del
+   borde de la tarjeta (como en Figma).
    Fondo según el caso: case-card--principal (verde) · case-card--secundario (naranja)
    El título es el PROBLEMA que resolvió el caso, no el nombre del sistema. */
 .case-card {
+  --case-card-media-size: 14rem;   /* tamaño de la imagen en escritorio (224 px) */
   display: flex;
   flex-direction: column;
-  height: 100%;                 /* todas las tarjetas del carrusel igual de altas */
-  border: var(--stroke-1) solid var(--card-border);
+  height: 100%;                    /* todas las tarjetas del carrusel igual de altas */
 }
 
-.case-card--principal  { background-color: var(--case-card-surface-principal); }
-.case-card--secundario { background-color: var(--case-card-surface-secundario); }
+/* El color de fondo lo usa .case-card__body (ver abajo) */
+.case-card--principal  { --case-card-surface: var(--case-card-surface-principal); }
+.case-card--secundario { --case-card-surface: var(--case-card-surface-secundario); }
 
-/* Imagen o placeholder: ocupa todo el ancho de la tarjeta */
+/* Imagen o placeholder */
 .case-card__media {
-  border-bottom: var(--stroke-1) solid var(--card-border);
+  border: var(--stroke-1) solid var(--card-border);
+  border-bottom: 0;
+  background-color: var(--color-bg);   /* fondo del placeholder mientras no hay imagen */
 }
 
-.case-card__media img {
+.case-card__media img,
+.case-card__media .placeholder {
   width: 100%;
   aspect-ratio: 16 / 10;
-  object-fit: cover;            /* recorta sin deformar */
-}
-
-.case-card__media .placeholder {
+  object-fit: cover;               /* recorta sin deformar */
   border: 0;
 }
 
-/* Texto de la tarjeta */
+/* Texto de la tarjeta, sobre el color del caso */
 .case-card__body {
   display: flex;
   flex-direction: column;
-  flex-grow: 1;                 /* empuja el botón hacia abajo */
+  flex-grow: 1;                    /* ocupa el alto restante: empuja el botón hacia abajo */
   gap: var(--space-4);
   padding: var(--space-6);
+  border: var(--stroke-1) solid var(--card-border);
+  background-color: var(--case-card-surface);
 }
 
 .case-card__eyebrow {
@@ -288,6 +294,43 @@
 .case-card__link {
   align-self: flex-start;
   margin-top: auto;
+}
+
+/* Escritorio: grilla de 3 columnas.
+     [ mitad imagen ][ mitad imagen ][ texto            ]
+     [ imagen  ─────────────────────]
+                     [ fondo de color ──────────────────]
+   La imagen ocupa las columnas 1-2 y el fondo las 2-3:
+   se superponen en la columna 2, y así la imagen "sale" del borde. */
+@media (min-width: 1024px) {
+  .case-card {
+    display: grid;
+    grid-template-columns:
+      calc(var(--case-card-media-size) / 2)
+      calc(var(--case-card-media-size) / 2)
+      1fr;
+    align-items: center;
+  }
+
+  .case-card__media {
+    grid-column: 1 / 3;
+    grid-row: 1;
+    z-index: 1;                    /* la imagen queda encima del fondo */
+    border-bottom: var(--stroke-1) solid var(--card-border);
+  }
+
+  .case-card__media img,
+  .case-card__media .placeholder {
+    aspect-ratio: 1 / 1;           /* cuadrada, como en Figma */
+  }
+
+  .case-card__body {
+    grid-column: 2 / 4;
+    grid-row: 1;
+    align-self: stretch;           /* el fondo ocupa todo el alto */
+    /* deja espacio a la izquierda para la mitad de la imagen que está encima */
+    padding-left: calc(var(--case-card-media-size) / 2 + var(--space-6));
+  }
 }
 
 

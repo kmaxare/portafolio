@@ -251,14 +251,13 @@
     <!-- ===== case-card ===== -->
     <section class="catalog__item" aria-labelledby="c-case-card">
       <h2 id="c-case-card">case-card</h2>
-      <p class="catalog__description">Tarjeta de caso. Fondo: <code>case-card--principal</code> o <code>case-card--secundario</code>. El título es el problema, no el nombre del sistema. &quot;Leer caso&quot; lleva el título oculto (<code>visually-hidden</code>) para que cada enlace se lea distinto. Si el caso es confidencial, la nota va primero.</p>
+      <p class="catalog__description">Tarjeta de caso. Desde 1024 px es horizontal y la imagen cuadrada sobresale del borde (achica la ventana para ver la versión de celular). Fondo: <code>case-card--principal</code> o <code>case-card--secundario</code>. El título es el problema, no el nombre del sistema. &quot;Leer caso&quot; lleva el título oculto (<code>visually-hidden</code>) para que cada enlace se lea distinto. Si el caso es confidencial, la nota va primero.</p>
       <div class="catalog__example catalog__example--column">
-        <div style="display: grid; gap: var(--space-6); grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); width: 100%">
-
+        <div style="display: grid; gap: var(--space-6); width: 100%">
           <article class="case-card case-card--principal">
             <div class="case-card__media">
-              <!-- Cuando tengas la imagen, reemplaza el placeholder por:
-                   <img src="assets/img/casos/chatbot-cover.webp" alt="TODO" width="1200" height="750" loading="lazy"> -->
+              <!-- TODO: captura REAL del prototipo. Cuando la tengas, reemplaza el placeholder por:
+                   <img src="../assets/img/casos/chatbot-cover.webp" alt="TODO" width="800" height="800" loading="lazy"> -->
               <div class="placeholder">TODO: captura real del prototipo</div>
             </div>
             <div class="case-card__body">
@@ -270,17 +269,17 @@
                 <li class="tag tag--solid">TODO</li>
                 <li class="tag tag--solid">TODO</li>
               </ul>
+              <!-- visually-hidden: el lector de pantalla lee "Leer caso: <título>" -->
               <a class="button button--primary case-card__link" href="../casos/chatbot-shipibo-conibo/">
                 Leer caso<span class="visually-hidden">: TODO título del problema</span>
                 <svg class="icon" viewBox="0 0 640 640" aria-hidden="true" focusable="false"><!--!Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path d="M566.6 342.6C579.1 330.1 579.1 309.8 566.6 297.3L406.6 137.3C394.1 124.8 373.8 124.8 361.3 137.3C348.8 149.8 348.8 170.1 361.3 182.6L466.7 288L96 288C78.3 288 64 302.3 64 320C64 337.7 78.3 352 96 352L466.7 352L361.3 457.4C348.8 469.9 348.8 490.2 361.3 502.7C373.8 515.2 394.1 515.2 406.6 502.7L566.6 342.7z"/></svg>
               </a>
             </div>
           </article>
-
           <article class="case-card case-card--secundario">
             <div class="case-card__media">
-              <!-- Imagen RECREADA con datos ficticios:
-                   <img src="assets/img/casos/acompanamiento-cover.webp" alt="TODO" width="1200" height="750" loading="lazy"> -->
+              <!-- TODO: imagen RECREADA con datos ficticios. Cuando la tengas, reemplaza el placeholder por:
+                   <img src="../assets/img/casos/acompanamiento-cover.webp" alt="TODO" width="800" height="800" loading="lazy"> -->
               <div class="placeholder">TODO: imagen recreada</div>
             </div>
             <div class="case-card__body">
@@ -300,7 +299,6 @@
               </a>
             </div>
           </article>
-
         </div>
       </div>
     </section>

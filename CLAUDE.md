@@ -74,7 +74,7 @@ El conector de Figma no logra abrir este archivo: usar las **capturas de escrito
 - [x] 4. Presentación + Contacto
 - [x] 5. Experiencia + Habilidades
 - [x] 6. Investigación
-- [ ] 7. Casos + carrusel
+- [x] 7. Casos + carrusel
 - [ ] 8. Otros proyectos
 - [ ] 9. Plantilla de caso + 2 páginas de caso (estructura con TODO)
 - [ ] 10. Revisión final y lista de TODO pendientes

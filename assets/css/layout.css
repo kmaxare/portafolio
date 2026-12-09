@@ -11,6 +11,7 @@
      8. Contacto
      9. Experiencia
     10. Investigación (formas decorativas)
+    11. Casos (carrusel)
 
    Punto de quiebre único: 768 px (celular → escritorio).
    Colores y medidas: se cambian en tokens.css, no aquí.
@@ -474,4 +475,86 @@
     width: 7.5rem;
     height: 7.5rem;
   }
+}
+
+
+/* ---------- 11. Casos (carrusel) ----------
+   Sin JavaScript: se desliza con el dedo, trackpad o barra, y cada
+   tarjeta se "imanta" al soltarla (scroll-snap).
+   Con carousel.js: aparecen las flechas y el contador "1 de N".
+   Ancho de cada tarjeta: 88 % en celular, 85 % desde 768 px
+   (se asoma la siguiente para que se note que hay más). */
+.carousel__track {
+  display: flex;
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0 0 var(--space-4);     /* espacio para la barra de desplazamiento */
+  overflow-x: auto;                /* desplazamiento horizontal dentro del carrusel */
+  overscroll-behavior-x: contain;  /* al llegar al final no mueve la página */
+  scroll-snap-type: x mandatory;   /* "imán": siempre se detiene en una tarjeta */
+  list-style: none;
+}
+
+/* Desplazamiento suave solo si la persona no pidió reducir el movimiento */
+@media (prefers-reduced-motion: no-preference) {
+  .carousel__track {
+    scroll-behavior: smooth;
+  }
+}
+
+.carousel__item {
+  flex: 0 0 88%;                   /* no crece, no se encoge, mide 88 % */
+  scroll-snap-align: start;        /* se alinea por su borde izquierdo */
+}
+
+@media (min-width: 768px) {
+  .carousel__item {
+    flex-basis: 85%;
+  }
+}
+
+/* Controles: contador + flechas, debajo y a la derecha.
+   Empiezan con hidden en el HTML: carousel.js los muestra. */
+.carousel__controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.carousel__status {
+  margin-right: var(--space-2);
+  color: var(--carousel-status-text);
+  font-size: var(--font-small);
+  font-weight: 500;
+}
+
+/* Flechas: círculos rojos de 48 px con ícono blanco */
+.carousel__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background-color: var(--carousel-button-bg);
+  color: var(--carousel-button-icon);
+  font-size: 1.25rem;              /* tamaño del ícono */
+  cursor: pointer;
+}
+
+.carousel__button:hover {
+  background-color: var(--carousel-button-bg-hover);
+}
+
+/* En los extremos la flecha se desactiva y se ve tenue */
+.carousel__button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.carousel__button:disabled:hover {
+  background-color: var(--carousel-button-bg);
 }

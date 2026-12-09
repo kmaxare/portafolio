@@ -32,6 +32,8 @@
 
   <!-- JavaScript opcional. defer = se ejecuta cuando el HTML ya cargó -->
   <script src="assets/js/menu.js" defer></script>
+  <!-- Solo en la página principal: flechas del carrusel de casos -->
+  <script src="assets/js/carousel.js" defer></script>
   <!-- FIN COPIA: head -->
 </head>
 <body>
@@ -108,11 +110,88 @@
       </div>
     </section>
 
-    <!-- PROVISIONAL: título de prueba para el menú. Se reemplaza en la fase 7. -->
-    <div class="container">
-      <h2 id="casos" style="margin-top: 50vh">Casos</h2>
-    </div>
-    <!-- FIN PROVISIONAL -->
+    <!-- ===================================================
+         SECCIÓN: Casos (carrusel)
+         Para agregar un caso, copia un <li class="carousel__item"> completo.
+         El contador "1 de N" se actualiza solo.
+         =================================================== -->
+    <section class="section" id="casos" aria-labelledby="casos-titulo">
+      <div class="container container--narrow">
+
+        <div class="section-header">
+          <h2 id="casos-titulo">Casos</h2>
+        </div>
+
+        <div class="carousel" role="region" aria-roledescription="carrusel" aria-label="Casos de estudio">
+
+          <!-- tabindex="0": con el teclado se puede enfocar y desplazar con las flechas ← → -->
+          <ul class="carousel__track" tabindex="0">
+            <li class="carousel__item">
+              <article class="case-card case-card--principal">
+                <div class="case-card__media">
+                  <!-- TODO: captura REAL del prototipo. Cuando la tengas, reemplaza el placeholder por:
+                       <img src="assets/img/casos/chatbot-cover.webp" alt="TODO" width="800" height="800" loading="lazy"> -->
+                  <div class="placeholder">TODO: captura real del prototipo</div>
+                </div>
+                <div class="case-card__body">
+                  <p class="case-card__eyebrow">Proyecto de curso · Maestría PUCP</p>
+                  <h3>TODO: título del problema (no del sistema)</h3>
+                  <p>TODO: 2 frases de contexto.</p>
+                  <p class="case-card__role"><strong>Mi rol:</strong> Presentación de la información y diseño del flujo de interacción para estudiantes de primaria</p>
+                  <ul class="tag-list">
+                    <li class="tag tag--solid">TODO</li>
+                    <li class="tag tag--solid">TODO</li>
+                  </ul>
+                  <!-- visually-hidden: el lector de pantalla lee "Leer caso: <título>" -->
+                  <a class="button button--primary case-card__link" href="casos/chatbot-shipibo-conibo/">
+                    Leer caso<span class="visually-hidden">: TODO título del problema</span>
+                    <svg class="icon" viewBox="0 0 640 640" aria-hidden="true" focusable="false"><!--!Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path d="M566.6 342.6C579.1 330.1 579.1 309.8 566.6 297.3L406.6 137.3C394.1 124.8 373.8 124.8 361.3 137.3C348.8 149.8 348.8 170.1 361.3 182.6L466.7 288L96 288C78.3 288 64 302.3 64 320C64 337.7 78.3 352 96 352L466.7 352L361.3 457.4C348.8 469.9 348.8 490.2 361.3 502.7C373.8 515.2 394.1 515.2 406.6 502.7L566.6 342.7z"/></svg>
+                  </a>
+                </div>
+              </article>
+            </li>
+            <li class="carousel__item">
+              <article class="case-card case-card--secundario">
+                <div class="case-card__media">
+                  <!-- TODO: imagen RECREADA con datos ficticios. Cuando la tengas, reemplaza el placeholder por:
+                       <img src="assets/img/casos/acompanamiento-cover.webp" alt="TODO" width="800" height="800" loading="lazy"> -->
+                  <div class="placeholder">TODO: imagen recreada</div>
+                </div>
+                <div class="case-card__body">
+                  <p class="confidential-note">Proyecto bajo acuerdo de confidencialidad: imágenes recreadas con fines ilustrativos.</p>
+                  <p class="case-card__eyebrow">Plataforma institucional · Web y móvil</p>
+                  <h3>Acompañar a estudiantes en riesgo de dejar la universidad</h3>
+                  <p>TODO: 2 frases.</p>
+                  <p class="case-card__role"><strong>Mi rol:</strong> Lógica y flujos de acompañamiento (citas, sesiones, notas y evaluación)</p>
+                  <ul class="tag-list">
+                    <li class="tag tag--solid">Flujos</li>
+                    <li class="tag tag--solid">Web y móvil</li>
+                    <li class="tag tag--solid">3 perfiles</li>
+                  </ul>
+                  <a class="button button--primary case-card__link" href="casos/acompanamiento-estudiantes/">
+                    Leer caso<span class="visually-hidden">: Acompañar a estudiantes en riesgo de dejar la universidad</span>
+                    <svg class="icon" viewBox="0 0 640 640" aria-hidden="true" focusable="false"><!--!Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path d="M566.6 342.6C579.1 330.1 579.1 309.8 566.6 297.3L406.6 137.3C394.1 124.8 373.8 124.8 361.3 137.3C348.8 149.8 348.8 170.1 361.3 182.6L466.7 288L96 288C78.3 288 64 302.3 64 320C64 337.7 78.3 352 96 352L466.7 352L361.3 457.4C348.8 469.9 348.8 490.2 361.3 502.7C373.8 515.2 394.1 515.2 406.6 502.7L566.6 342.7z"/></svg>
+                  </a>
+                </div>
+              </article>
+            </li>
+          </ul>
+
+          <!-- Controles: ocultos (hidden) hasta que carousel.js los activa -->
+          <div class="carousel__controls" hidden>
+            <p class="carousel__status" aria-live="polite">1 de 2</p>
+            <button class="carousel__button carousel__button--prev" type="button" aria-label="Caso anterior">
+              <svg class="icon" viewBox="0 0 640 640" aria-hidden="true" focusable="false"><!--!Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path d="M73.4 297.4C60.9 309.9 60.9 330.2 73.4 342.7L233.4 502.7C245.9 515.2 266.2 515.2 278.7 502.7C291.2 490.2 291.2 469.9 278.7 457.4L173.3 352L544 352C561.7 352 576 337.7 576 320C576 302.3 561.7 288 544 288L173.3 288L278.7 182.6C291.2 170.1 291.2 149.8 278.7 137.3C266.2 124.8 245.9 124.8 233.4 137.3L73.4 297.3z"/></svg>
+            </button>
+            <button class="carousel__button carousel__button--next" type="button" aria-label="Caso siguiente">
+              <svg class="icon" viewBox="0 0 640 640" aria-hidden="true" focusable="false"><!--!Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path d="M566.6 342.6C579.1 330.1 579.1 309.8 566.6 297.3L406.6 137.3C394.1 124.8 373.8 124.8 361.3 137.3C348.8 149.8 348.8 170.1 361.3 182.6L466.7 288L96 288C78.3 288 64 302.3 64 320C64 337.7 78.3 352 96 352L466.7 352L361.3 457.4C348.8 469.9 348.8 490.2 361.3 502.7C373.8 515.2 394.1 515.2 406.6 502.7L566.6 342.7z"/></svg>
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
 
     <!-- ===================================================
          SECCIÓN: Experiencia
