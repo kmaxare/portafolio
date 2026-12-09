@@ -101,6 +101,38 @@
   --surface-secundario: var(--secundario-100);
 }
 
+/* ---------- Medidas de estructura ----------
+   Para cambiar el ancho máximo del contenido o los márgenes
+   laterales de toda la página, edita estos valores. */
+:root {
+  --container-max: 1200px;        /* ancho máximo del contenido */
+  --gutter: var(--space-4);       /* margen lateral en celular (16 px) */
+  --gutter-wide: var(--space-7);  /* margen lateral desde 768 px (32 px) */
+  --header-offset: 5rem;          /* espacio que deja el header fijo al saltar a una sección */
+}
+
 /* ---------- Capa 3: tokens de componente ----------
-   Se agregan en la fase 3 (--button-bg, --card-surface, ...),
-   siempre apuntando a un token semántico. */
+   Cada componente toma sus colores de aquí.
+   Siempre apuntan a un token semántico (capa 2). */
+:root {
+  /* Header */
+  --header-bg: var(--color-bg);
+  --header-border: var(--color-border);
+
+  /* Enlaces del menú */
+  --nav-link-text: var(--color-text);
+  --nav-link-hover-bg: var(--surface-principal);
+  --nav-link-active-bg: var(--color-nav-active-bg);
+  --nav-link-active-text: var(--color-bg);   /* crema sobre azul oscuro */
+
+  /* Botón "Menú" (solo celular) */
+  --menu-toggle-text: var(--color-text);
+  --menu-toggle-border: var(--color-border);
+
+  /* Footer */
+  --footer-bg: var(--color-bg);
+  --footer-border: var(--color-border);
+  --footer-text: var(--color-text-muted);
+
+  /* (Fase 3: botones, tags, tarjetas...) */
+}

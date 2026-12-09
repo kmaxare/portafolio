@@ -29,19 +29,70 @@
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/layout.css">
   <link rel="stylesheet" href="assets/css/components.css">
+
+  <!-- JavaScript opcional. defer = se ejecuta cuando el HTML ya cargó -->
+  <script src="assets/js/menu.js" defer></script>
   <!-- FIN COPIA: head -->
 </head>
 <body>
   <!-- Primer elemento enfocable: permite saltar el menú con el teclado -->
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
-  <!-- Fase 2: aquí va el header (COPIA) -->
+  <!-- COPIA: header (igual en todas las páginas; en las páginas de caso
+       los enlaces llevan delante ../../index.html, p. ej. ../../index.html#casos) -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+
+      <!-- Nombre: enlace al inicio de la página (#top sube hasta arriba) -->
+      <a class="site-header__name" href="#top">Kevin Arenas</a>
+
+      <!-- Botón del menú en celular. Empieza oculto (hidden):
+           menu.js lo muestra. Sin JavaScript, el menú se ve completo. -->
+      <button class="menu-toggle" type="button"
+              aria-expanded="false" aria-controls="menu-principal" hidden>
+        <!-- Ícono ☰ (menú cerrado) · Font Awesome "bars" -->
+        <svg class="menu-toggle__icon menu-toggle__icon--open" viewBox="0 0 640 640" aria-hidden="true" focusable="false"><!--!Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path d="M96 160C96 142.3 110.3 128 128 128L512 128C529.7 128 544 142.3 544 160C544 177.7 529.7 192 512 192L128 192C110.3 192 96 177.7 96 160zM96 320C96 302.3 110.3 288 128 288L512 288C529.7 288 544 302.3 544 320C544 337.7 529.7 352 512 352L128 352C110.3 352 96 337.7 96 320zM544 480C544 497.7 529.7 512 512 512L128 512C110.3 512 96 497.7 96 480C96 462.3 110.3 448 128 448L512 448C529.7 448 544 462.3 544 480z"/></svg>
+        <!-- Ícono ✕ (menú abierto) · Font Awesome "xmark" -->
+        <svg class="menu-toggle__icon menu-toggle__icon--close" viewBox="0 0 640 640" aria-hidden="true" focusable="false"><!--!Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path d="M183.1 137.4C170.6 124.9 150.3 124.9 137.8 137.4C125.3 149.9 125.3 170.2 137.8 182.7L275.2 320L137.9 457.4C125.4 469.9 125.4 490.2 137.9 502.7C150.4 515.2 170.7 515.2 183.2 502.7L320.5 365.3L457.9 502.6C470.4 515.1 490.7 515.1 503.2 502.6C515.7 490.1 515.7 469.8 503.2 457.3L365.8 320L503.1 182.6C515.6 170.1 515.6 149.8 503.1 137.3C490.6 124.8 470.3 124.8 457.8 137.3L320.5 274.7L183.1 137.4z"/></svg>
+        <span>Menú</span>
+      </button>
+
+      <!-- Menú principal. Para agregar, quitar o reordenar opciones,
+           copia o mueve una línea <li>. El href debe coincidir con el id de la sección. -->
+      <nav class="site-nav" aria-label="Principal">
+        <ul class="site-nav__list" id="menu-principal">
+          <li><a class="site-nav__link" href="#casos">Casos</a></li>
+          <li><a class="site-nav__link" href="#experiencia">Experiencia</a></li>
+          <li><a class="site-nav__link" href="#investigacion">Investigación</a></li>
+          <li><a class="site-nav__link" href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+
+    </div>
+  </header>
+  <!-- FIN COPIA: header -->
 
   <main id="contenido" tabindex="-1">
-    <!-- Provisional (fase 1): solo para comprobar que los estilos cargan. -->
-    <h1>Diseñador UX/UI y desarrollador full stack</h1>
+    <!-- PROVISIONAL (fase 2): títulos de prueba para comprobar el menú
+         y el header fijo. Cada bloque se reemplaza en su fase. -->
+    <div class="container">
+      <h1>Diseñador UX/UI y desarrollador full stack</h1>
+      <h2 id="casos" style="margin-top: 100vh">Casos</h2>
+      <h2 id="experiencia" style="margin-top: 100vh">Experiencia</h2>
+      <h2 id="investigacion" style="margin-top: 100vh">Investigación</h2>
+      <h2 id="contacto" style="margin-top: 100vh">Contacto</h2>
+    </div>
+    <!-- FIN PROVISIONAL -->
   </main>
 
-  <!-- Fase 2: aquí va el footer (COPIA) -->
+  <!-- COPIA: footer (igual en todas las páginas).
+       Cada año: actualiza el © a mano. -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p>© 2026 Kevin Arenas</p>
+      <p>Hecho con HTML y CSS · <a href="https://github.com/kmaxare/kmaxare.github.io">Ver el código</a></p>
+    </div>
+  </footer>
+  <!-- FIN COPIA: footer -->
 </body>
 </html>

@@ -20,6 +20,24 @@ html {
   /* Evita que el celular agrande el texto al girar la pantalla */
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+
+  /* El header queda fijo arriba: al saltar a una sección (#casos...)
+     dejamos este espacio para que el título no quede tapado.
+     Si cambias la altura del header, ajusta --header-offset en tokens.css. */
+  scroll-padding-top: var(--header-offset);
+}
+
+/* Desplazamiento suave al usar los enlaces del menú,
+   solo si la persona NO pidió reducir el movimiento. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* El atributo hidden siempre oculta, aunque otra regla diga display: flex */
+[hidden] {
+  display: none !important;
 }
 
 body {

@@ -68,7 +68,7 @@ Componentes en el frame `resources` (`6:9149`).
 ## Estado
 
 - [x] 1. Andamiaje (README, index.html base, tokens, base)
-- [ ] 2. Header, menú móvil y footer
+- [x] 2. Header, menú móvil y footer
 - [ ] 3. Componentes base + página `catalogo/index.html` (noindex, fuera del menú)
 - [ ] 4. Presentación + Contacto
 - [ ] 5. Experiencia + Habilidades
