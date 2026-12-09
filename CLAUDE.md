@@ -72,7 +72,7 @@ El conector de Figma no logra abrir este archivo: usar las **capturas de escrito
 - [x] 2. Header, menú móvil y footer
 - [x] 3. Componentes base + página `catalogo/index.html` (noindex, fuera del menú)
 - [x] 4. Presentación + Contacto
-- [ ] 5. Experiencia + Habilidades
+- [x] 5. Experiencia + Habilidades
 - [ ] 6. Investigación
 - [ ] 7. Casos + carrusel
 - [ ] 8. Otros proyectos

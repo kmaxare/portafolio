@@ -111,10 +111,117 @@
     <!-- PROVISIONAL: títulos de prueba para el menú. Cada uno se reemplaza en su fase. -->
     <div class="container">
       <h2 id="casos" style="margin-top: 50vh">Casos</h2>
-      <h2 id="experiencia" style="margin-top: 50vh">Experiencia</h2>
       <h2 id="investigacion" style="margin: 50vh 0">Investigación</h2>
     </div>
     <!-- FIN PROVISIONAL -->
+
+    <!-- ===================================================
+         SECCIÓN: Experiencia
+         Escritorio (desde 1024 px): línea de tiempo | panel de herramientas.
+         Celular y tablet: uno debajo del otro.
+         =================================================== -->
+    <section class="section" id="experiencia" aria-labelledby="experiencia-titulo">
+      <div class="container container--narrow">
+
+        <div class="section-header">
+          <h2 id="experiencia-titulo">Experiencia</h2>
+        </div>
+
+        <div class="experience__grid">
+
+          <!-- Columna 1: empleador + línea de tiempo -->
+          <div>
+            <div class="experience__employer">
+              <h3>Universidad Adventista de Chile</h3>
+              <p class="experience__mode">Remoto · mar. 2022 – oct. 2026</p>
+            </div>
+
+            <!-- Para agregar un cargo, copia un <li class="timeline-item">.
+                 El más reciente va primero. -->
+            <ol class="timeline">
+              <!-- Kevin: revisar descripción -->
+              <li class="timeline-item">
+                <p class="timeline-item__dates">sep. 2025 – oct. 2026</p>
+                <div class="timeline-item__content">
+                  <h4>Desarrollador de software con función de diseño UX/UI</h4>
+                  <p>Introduje el diseño previo al desarrollo en un equipo de 8 personas. Rediseñé la experiencia de un sistema de carga horaria docente, definí los flujos de una plataforma de acompañamiento estudiantil e implementé OpenReplay y Sentry.</p>
+                </div>
+              </li>
+              <!-- Kevin: revisar/ampliar descripción -->
+              <li class="timeline-item">
+                <p class="timeline-item__dates">may. 2024 – sep. 2025</p>
+                <div class="timeline-item__content">
+                  <h4>Desarrollador full stack semi-senior</h4>
+                  <p>Configuré Docker y pipelines de GitLab CI, y realicé despliegues a producción.</p>
+                </div>
+              </li>
+              <!-- Kevin: revisar descripción -->
+              <li class="timeline-item">
+                <p class="timeline-item__dates">mar. 2022 – abr. 2024</p>
+                <div class="timeline-item__content">
+                  <h4>Desarrollador full stack junior</h4>
+                  <p>Construí una plataforma de encuestas y evaluación docente, y un módulo de ciclos de calidad, con Django REST Framework, PostgreSQL y Angular.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <!-- Columna 2: panel "Herramientas y métodos".
+               Para agregar una habilidad, copia un <li>; para un grupo nuevo, copia un <div class="skill-group">. -->
+          <div class="tools-panel">
+            <h3 class="tools-panel__title">Herramientas y métodos</h3>
+
+            <div class="skill-group">
+              <h4 class="skill-group__title">Diseño UX/UI</h4>
+              <ul class="skill-group__list">
+                <li>Figma</li>
+                <li>Flujos de usuario</li>
+                <li>Wireframes y prototipos</li>
+                <li>Lineamientos visuales y componentes</li>
+                <li>Análisis de sesiones (OpenReplay)</li>
+              </ul>
+            </div>
+
+            <div class="skill-group">
+              <h4 class="skill-group__title">Desarrollo</h4>
+              <ul class="skill-group__list">
+                <li>Python</li>
+                <li>Django REST Framework</li>
+                <li>Angular</li>
+                <li>TypeScript</li>
+                <li>PostgreSQL</li>
+                <li>HTML y CSS</li>
+                <li>Git</li>
+                <li>Docker</li>
+                <li>GitLab CI</li>
+                <li>Sentry</li>
+              </ul>
+            </div>
+
+            <div class="skill-group">
+              <h4 class="skill-group__title">Datos e investigación</h4>
+              <ul class="skill-group__list">
+                <li>Python (pandas)</li>
+                <li>Análisis factorial exploratorio (EFA)</li>
+                <li>Teoría de respuesta al ítem (IRT)</li>
+                <li>Análisis de clases latentes (LCA)</li>
+                <li>Datos de PISA</li>
+                <li>TODO: herramienta (R / Python / Mplus)</li>
+              </ul>
+            </div>
+
+            <div class="skill-group skill-group--muted">
+              <h4 class="skill-group__title">Aprendiendo</h4>
+              <ul class="skill-group__list">
+                <li>SQL avanzado</li>
+                <li>Machine learning</li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
 
     <!-- ===================================================
          SECCIÓN: Contacto
