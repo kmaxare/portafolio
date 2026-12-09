@@ -11,8 +11,12 @@
      5. stat
      6. contact-link
      7. confidential-note
-     (fase 3b: case-card, timeline-item, skill-group,
-      research-card, game-card)
+     8. placeholder (imagen pendiente)
+     9. case-card
+    10. timeline-item
+    11. skill-group
+    12. research-card
+    13. game-card
 
    Nombres BEM: .bloque, .bloque__elemento, .bloque--variante
    Colores: tokens de la "Capa 3" en tokens.css.
@@ -210,4 +214,246 @@
   background-color: var(--confidential-bg);
   color: var(--confidential-text);
   font-size: var(--font-small);
+}
+
+
+/* ---------- 8. placeholder ----------
+   Recuadro que ocupa el lugar de una imagen que aún no existe.
+   Cuando tengas la imagen, reemplaza el <div> por el <img>
+   (ver el ejemplo comentado en case-card). */
+.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 16 / 10;        /* misma proporción que tendrá la imagen */
+  border: var(--stroke-1) dashed var(--placeholder-border);
+  color: var(--placeholder-text);
+  font-size: var(--font-small);
+}
+
+
+/* ---------- 9. case-card ----------
+   Tarjeta de caso de estudio: imagen arriba, texto abajo.
+   Fondo según el caso: case-card--principal (verde) · case-card--secundario (naranja)
+   El título es el PROBLEMA que resolvió el caso, no el nombre del sistema. */
+.case-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;                 /* todas las tarjetas del carrusel igual de altas */
+  border: var(--stroke-1) solid var(--card-border);
+}
+
+.case-card--principal  { background-color: var(--case-card-surface-principal); }
+.case-card--secundario { background-color: var(--case-card-surface-secundario); }
+
+/* Imagen o placeholder: ocupa todo el ancho de la tarjeta */
+.case-card__media {
+  border-bottom: var(--stroke-1) solid var(--card-border);
+}
+
+.case-card__media img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;            /* recorta sin deformar */
+}
+
+.case-card__media .placeholder {
+  border: 0;
+}
+
+/* Texto de la tarjeta */
+.case-card__body {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;                 /* empuja el botón hacia abajo */
+  gap: var(--space-4);
+  padding: var(--space-6);
+}
+
+.case-card__eyebrow {
+  color: var(--card-eyebrow-text);
+  font-size: var(--font-small);
+  font-weight: 500;
+}
+
+/* "Mi rol:" en negrita, el resto normal */
+.case-card__role strong {
+  font-weight: 700;
+}
+
+/* Botón "Leer caso": siempre al final de la tarjeta */
+.case-card__link {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+
+/* ---------- 10. timeline-item ----------
+   Un cargo en la línea de tiempo. Va dentro de <ol class="timeline">.
+   La línea vertical (borde izquierdo) y el punto (::before) son decorativos. */
+.timeline {
+  padding: 0;
+  list-style: none;
+}
+
+.timeline-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: 0 0 var(--space-7) var(--space-6);
+  border-left: var(--stroke-2) solid var(--timeline-line);
+}
+
+/* El último cargo no deja espacio debajo */
+.timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+/* Punto sobre la línea */
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  top: 0.35em;
+  left: -7px;                   /* centrado sobre la línea de 2 px */
+  width: 12px;
+  height: 12px;
+  border-radius: var(--radius-full);
+  background-color: var(--timeline-dot);
+}
+
+.timeline-item__dates {
+  color: var(--timeline-dates-text);
+  font-size: var(--font-small);
+  font-weight: 500;
+}
+
+
+/* ---------- 11. skill-group ----------
+   Título + lista de tags. Sin logos ni barras de nivel.
+   Variante skill-group--muted para "Aprendiendo" (tags outline).
+   Para los 4 grupos juntos usa <div class="skill-grid">:
+   1 columna en celular → 2 desde 768 px → 4 desde 1024 px. */
+.skill-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.skill-group--muted .skill-group__title {
+  color: var(--skill-group-muted-title);
+}
+
+.skill-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-7);
+}
+
+@media (min-width: 768px) {
+  .skill-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 1024px) {
+  .skill-grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+
+/* ---------- 12. research-card ----------
+   Tarjeta de investigación. Pensada para que en el futuro
+   haya varias en lista (tipo blog): fecha + etiqueta arriba.
+   Si el título está en inglés, va dentro de <span lang="en">
+   para que el lector de pantalla lo pronuncie bien. */
+.research-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding: var(--space-6);
+  border: var(--stroke-1) solid var(--card-border);
+  background-color: var(--research-card-surface);
+}
+
+@media (min-width: 768px) {
+  .research-card {
+    padding: var(--space-8);
+  }
+}
+
+/* Etiqueta · fecha */
+.research-card__meta {
+  color: var(--card-eyebrow-text);
+  font-size: var(--font-small);
+  font-weight: 500;
+}
+
+.research-card__credits {
+  color: var(--card-eyebrow-text);
+  font-size: var(--font-small);
+}
+
+/* Resumen: varios párrafos separados */
+.research-card__summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-width: 48rem;
+}
+
+/* Métodos, dónde se presentó y estado: texto pequeño al final */
+.research-card__details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: 0;
+  font-size: var(--font-small);
+  list-style: none;
+}
+
+
+/* ---------- 13. game-card ----------
+   Más pequeña y simple que case-card: imagen, nombre (enlace) y rol. */
+.game-card {
+  display: flex;
+  flex-direction: column;
+  border: var(--stroke-1) solid var(--card-border);
+  background-color: var(--game-card-bg);
+}
+
+.game-card__media {
+  border-bottom: var(--stroke-1) solid var(--card-border);
+}
+
+.game-card__media img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.game-card__media .placeholder {
+  border: 0;
+}
+
+.game-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-4);
+}
+
+/* El nombre del juego es el enlace (a itch.io) */
+.game-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+}
+
+.game-card__role {
+  color: var(--card-eyebrow-text);
+  font-size: var(--font-small);
+}
+
+/* Ícono "enlace externo": la flecha ↑ girada 45° queda ↗ */
+.icon--external {
+  transform: rotate(45deg);
 }

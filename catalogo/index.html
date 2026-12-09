@@ -123,6 +123,10 @@
           <svg class="icon" viewBox="0 0 640 640" aria-hidden="true" focusable="false"><!--!Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path d="M183.1 137.4C170.6 124.9 150.3 124.9 137.8 137.4C125.3 149.9 125.3 170.2 137.8 182.7L275.2 320L137.9 457.4C125.4 469.9 125.4 490.2 137.9 502.7C150.4 515.2 170.7 515.2 183.2 502.7L320.5 365.3L457.9 502.6C470.4 515.1 490.7 515.1 503.2 502.6C515.7 490.1 515.7 469.8 503.2 457.3L365.8 320L503.1 182.6C515.6 170.1 515.6 149.8 503.1 137.3C490.6 124.8 470.3 124.8 457.8 137.3L320.5 274.7L183.1 137.4z"/></svg>
           <span>close</span>
         </span>
+        <span class="contact-link">
+          <svg class="icon icon--external" viewBox="0 0 640 640" aria-hidden="true" focusable="false"><!--!Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path d="M342.6 73.4C330.1 60.9 309.8 60.9 297.3 73.4L137.3 233.4C124.8 245.9 124.8 266.2 137.3 278.7C149.8 291.2 170.1 291.2 182.6 278.7L288 173.3L288 544C288 561.7 302.3 576 320 576C337.7 576 352 561.7 352 544L352 173.3L457.4 278.7C469.9 291.2 490.2 291.2 502.7 278.7C515.2 266.2 515.2 245.9 502.7 233.4L342.7 73.4z"/></svg>
+          <span>external (arrow-up girada: clase icon--external)</span>
+        </span>
       </div>
     </section>
 
@@ -234,7 +238,205 @@
       </div>
     </section>
 
-      <!-- Fase 3b: case-card, timeline-item, skill-group, research-card, game-card -->
+
+    <!-- ===== placeholder ===== -->
+    <section class="catalog__item" aria-labelledby="c-placeholder">
+      <h2 id="c-placeholder">placeholder</h2>
+      <p class="catalog__description">Recuadro que ocupa el lugar de una imagen que aún no existe. Mantiene la proporción 16:10 para que el diseño no salte cuando llegue la imagen.</p>
+      <div class="catalog__example catalog__example--column">
+        <div class="placeholder" style="width: 100%; max-width: 24rem">TODO: imagen</div>
+      </div>
+    </section>
+
+    <!-- ===== case-card ===== -->
+    <section class="catalog__item" aria-labelledby="c-case-card">
+      <h2 id="c-case-card">case-card</h2>
+      <p class="catalog__description">Tarjeta de caso. Fondo: <code>case-card--principal</code> o <code>case-card--secundario</code>. El título es el problema, no el nombre del sistema. &quot;Leer caso&quot; lleva el título oculto (<code>visually-hidden</code>) para que cada enlace se lea distinto. Si el caso es confidencial, la nota va primero.</p>
+      <div class="catalog__example catalog__example--column">
+        <div style="display: grid; gap: var(--space-6); grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); width: 100%">
+
+          <article class="case-card case-card--principal">
+            <div class="case-card__media">
+              <!-- Cuando tengas la imagen, reemplaza el placeholder por:
+                   <img src="assets/img/casos/chatbot-cover.webp" alt="TODO" width="1200" height="750" loading="lazy"> -->
+              <div class="placeholder">TODO: captura real del prototipo</div>
+            </div>
+            <div class="case-card__body">
+              <p class="case-card__eyebrow">Proyecto de curso · Maestría PUCP</p>
+              <h3>TODO: título del problema (no del sistema)</h3>
+              <p>TODO: 2 frases de contexto.</p>
+              <p class="case-card__role"><strong>Mi rol:</strong> Presentación de la información y diseño del flujo de interacción para estudiantes de primaria</p>
+              <ul class="tag-list">
+                <li class="tag tag--solid">TODO</li>
+                <li class="tag tag--solid">TODO</li>
+              </ul>
+              <a class="button button--primary case-card__link" href="../casos/chatbot-shipibo-conibo/">
+                Leer caso<span class="visually-hidden">: TODO título del problema</span>
+                <svg class="icon" viewBox="0 0 640 640" aria-hidden="true" focusable="false"><!--!Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path d="M566.6 342.6C579.1 330.1 579.1 309.8 566.6 297.3L406.6 137.3C394.1 124.8 373.8 124.8 361.3 137.3C348.8 149.8 348.8 170.1 361.3 182.6L466.7 288L96 288C78.3 288 64 302.3 64 320C64 337.7 78.3 352 96 352L466.7 352L361.3 457.4C348.8 469.9 348.8 490.2 361.3 502.7C373.8 515.2 394.1 515.2 406.6 502.7L566.6 342.7z"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="case-card case-card--secundario">
+            <div class="case-card__media">
+              <!-- Imagen RECREADA con datos ficticios:
+                   <img src="assets/img/casos/acompanamiento-cover.webp" alt="TODO" width="1200" height="750" loading="lazy"> -->
+              <div class="placeholder">TODO: imagen recreada</div>
+            </div>
+            <div class="case-card__body">
+              <p class="confidential-note">Proyecto bajo acuerdo de confidencialidad: imágenes recreadas con fines ilustrativos.</p>
+              <p class="case-card__eyebrow">Plataforma institucional · Web y móvil</p>
+              <h3>Acompañar a estudiantes en riesgo de dejar la universidad</h3>
+              <p>TODO: 2 frases.</p>
+              <p class="case-card__role"><strong>Mi rol:</strong> Lógica y flujos de acompañamiento (citas, sesiones, notas y evaluación)</p>
+              <ul class="tag-list">
+                <li class="tag tag--solid">Flujos</li>
+                <li class="tag tag--solid">Web y móvil</li>
+                <li class="tag tag--solid">3 perfiles</li>
+              </ul>
+              <a class="button button--primary case-card__link" href="../casos/acompanamiento-estudiantes/">
+                Leer caso<span class="visually-hidden">: Acompañar a estudiantes en riesgo de dejar la universidad</span>
+                <svg class="icon" viewBox="0 0 640 640" aria-hidden="true" focusable="false"><!--!Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path d="M566.6 342.6C579.1 330.1 579.1 309.8 566.6 297.3L406.6 137.3C394.1 124.8 373.8 124.8 361.3 137.3C348.8 149.8 348.8 170.1 361.3 182.6L466.7 288L96 288C78.3 288 64 302.3 64 320C64 337.7 78.3 352 96 352L466.7 352L361.3 457.4C348.8 469.9 348.8 490.2 361.3 502.7C373.8 515.2 394.1 515.2 406.6 502.7L566.6 342.7z"/></svg>
+              </a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== timeline-item ===== -->
+    <section class="catalog__item" aria-labelledby="c-timeline-item">
+      <h2 id="c-timeline-item">timeline-item</h2>
+      <p class="catalog__description">Un cargo de la línea de tiempo, dentro de <code>&lt;ol class="timeline"&gt;</code>. Para agregar un cargo, copia un <code>&lt;li&gt;</code>; el más reciente va primero.</p>
+      <div class="catalog__example catalog__example--column">
+        <ol class="timeline">
+          <li class="timeline-item">
+            <p class="timeline-item__dates">sep. 2025 – oct. 2026</p>
+            <h4>Desarrollador de software con función de diseño UX/UI</h4>
+            <p>Introduje el diseño previo al desarrollo en un equipo de 8 personas. Rediseñé la experiencia de un sistema de carga horaria docente, definí los flujos de una plataforma de acompañamiento estudiantil e implementé OpenReplay y Sentry.</p>
+          </li>
+          <li class="timeline-item">
+            <p class="timeline-item__dates">may. 2024 – sep. 2025</p>
+            <h4>Desarrollador full stack semi-senior</h4>
+            <p>Configuré Docker y pipelines de GitLab CI, y realicé despliegues a producción.</p>
+          </li>
+          <li class="timeline-item">
+            <p class="timeline-item__dates">mar. 2022 – abr. 2024</p>
+            <h4>Desarrollador full stack junior</h4>
+            <p>Construí una plataforma de encuestas y evaluación docente, y un módulo de ciclos de calidad, con Django REST Framework, PostgreSQL y Angular.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== skill-group ===== -->
+    <section class="catalog__item" aria-labelledby="c-skill-group">
+      <h2 id="c-skill-group">skill-group</h2>
+      <p class="catalog__description">Título + tags. Los 4 grupos van dentro de <code>&lt;div class="skill-grid"&gt;</code> (1 → 2 → 4 columnas). &quot;Aprendiendo&quot; usa <code>skill-group--muted</code> y tags <code>tag--outline</code>.</p>
+      <div class="catalog__example catalog__example--column">
+        <div class="skill-grid" style="width: 100%">
+          <div class="skill-group">
+            <h4 class="skill-group__title">Diseño UX/UI</h4>
+            <ul class="tag-list">
+              <li class="tag tag--soft">Figma</li>
+              <li class="tag tag--soft">Flujos de usuario</li>
+              <li class="tag tag--soft">Wireframes y prototipos</li>
+              <li class="tag tag--soft">Lineamientos visuales y componentes</li>
+              <li class="tag tag--soft">Análisis de sesiones (OpenReplay)</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h4 class="skill-group__title">Desarrollo</h4>
+            <ul class="tag-list">
+              <li class="tag tag--soft">Python</li>
+              <li class="tag tag--soft">Django REST Framework</li>
+              <li class="tag tag--soft">Angular</li>
+              <li class="tag tag--soft">TypeScript</li>
+              <li class="tag tag--soft">PostgreSQL</li>
+              <li class="tag tag--soft">HTML y CSS</li>
+              <li class="tag tag--soft">Git</li>
+              <li class="tag tag--soft">Docker</li>
+              <li class="tag tag--soft">GitLab CI</li>
+              <li class="tag tag--soft">Sentry</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h4 class="skill-group__title">Datos e investigación</h4>
+            <ul class="tag-list">
+              <li class="tag tag--soft">Python (pandas)</li>
+              <li class="tag tag--soft">Análisis factorial exploratorio (EFA)</li>
+              <li class="tag tag--soft">Teoría de respuesta al ítem (IRT)</li>
+              <li class="tag tag--soft">Análisis de clases latentes (LCA)</li>
+              <li class="tag tag--soft">Datos de PISA</li>
+              <li class="tag tag--soft">TODO: herramienta (R / Python / Mplus)</li>
+            </ul>
+          </div>
+          <div class="skill-group skill-group--muted">
+            <h4 class="skill-group__title">Aprendiendo</h4>
+            <ul class="tag-list">
+              <li class="tag tag--outline">SQL avanzado</li>
+              <li class="tag tag--outline">Machine learning</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== research-card ===== -->
+    <section class="catalog__item" aria-labelledby="c-research-card">
+      <h2 id="c-research-card">research-card</h2>
+      <p class="catalog__description">Tarjeta de investigación, preparada para una futura lista tipo blog (etiqueta · fecha arriba). Título en inglés dentro de <code>&lt;span lang="en"&gt;</code>. Sin enlace hasta que el artículo esté publicado.</p>
+      <div class="catalog__example catalog__example--column">
+        <article class="research-card">
+          <p class="research-card__meta">Tesis de maestría · PUCP · <time datetime="2026-11">Nov. 2026</time></p>
+          <h3><span lang="en">Latent Profiles of Academic Achievement Among Rural Students in Peru: An Integrated EFA–IRT–LCA Analysis of PISA Data</span></h3>
+          <p class="research-card__credits">Con Eric Raphael Huiza Pereyra (asesor)</p>
+          <div class="research-card__summary">
+            <p>Con datos de PISA 2022 de 3,720 estudiantes rurales, combinamos análisis factorial, teoría de respuesta al ítem y análisis de clases latentes. Identificamos 4 perfiles de rendimiento, con una brecha de 91.5 puntos entre el más alto y el más bajo.</p>
+            <p>Lo más revelador: los colegios públicos rurales no comparten una misma desventaja. El grupo más grande (37%) es el más motivado y creativo, pero tiene los menores recursos familiares y la menor alfabetización financiera.</p>
+          </div>
+          <ul class="stat-list">
+            <li class="stat">
+              <span class="stat__value">3,720</span>
+              <span class="stat__label">estudiantes rurales</span>
+            </li>
+            <li class="stat">
+              <span class="stat__value">4</span>
+              <span class="stat__label">perfiles de rendimiento</span>
+            </li>
+            <li class="stat">
+              <span class="stat__value">91.5</span>
+              <span class="stat__label">puntos de brecha (TODO: área de PISA)</span>
+            </li>
+          </ul>
+          <ul class="research-card__details">
+            <li>EFA · IRT · LCA · PISA 2022</li>
+            <li>Presentado en WAIMLAp 2026, IA-PUCP (Lima)</li>
+            <li>Maestría: sustentación prevista en 2027</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== game-card ===== -->
+    <section class="catalog__item" aria-labelledby="c-game-card">
+      <h2 id="c-game-card">game-card</h2>
+      <p class="catalog__description">Más pequeña y simple que case-card. El nombre es el enlace a itch.io, con el ícono de enlace externo.</p>
+      <div class="catalog__example catalog__example--column">
+        <div style="display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); width: 100%">
+          <article class="game-card">
+            <div class="game-card__media">
+              <div class="placeholder">TODO: imagen</div>
+            </div>
+            <div class="game-card__body">
+              <h3><a class="game-card__link" href="TODO">Faculty Fight <svg class="icon icon--external" viewBox="0 0 640 640" aria-hidden="true" focusable="false"><!--!Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path d="M342.6 73.4C330.1 60.9 309.8 60.9 297.3 73.4L137.3 233.4C124.8 245.9 124.8 266.2 137.3 278.7C149.8 291.2 170.1 291.2 182.6 278.7L288 173.3L288 544C288 561.7 302.3 576 320 576C337.7 576 352 561.7 352 544L352 173.3L457.4 278.7C469.9 291.2 490.2 291.2 502.7 278.7C515.2 266.2 515.2 245.9 502.7 233.4L342.7 73.4z"/></svg></a></h3>
+              <p class="game-card__role">Líder del proyecto</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
 
     </div>
   </main>

@@ -172,5 +172,31 @@
   --confidential-text: var(--color-text);
   --confidential-border: var(--color-border);
 
-  /* (Fase 3b: tarjetas) */
+  /* Tarjetas en general */
+  --card-border: var(--color-border);
+  --card-eyebrow-text: var(--color-text-muted);   /* 6.4:1 o más en ambos fondos */
+
+  /* Imagen pendiente (recuadro "TODO: imagen") */
+  --placeholder-border: var(--color-border);
+  --placeholder-text: var(--color-text-muted);
+
+  /* Tarjeta de caso: el fondo depende del caso (accent) */
+  --case-card-surface-principal: var(--surface-principal);
+  --case-card-surface-secundario: var(--surface-secundario);
+  /* Ojo: sobre estos fondos el rojo de enlace NO llega a 4.5:1.
+     Por eso "Leer caso" es un botón primary (blanco sobre rojo). */
+
+  /* Línea de tiempo (experiencia) */
+  --timeline-line: var(--color-border);
+  --timeline-dot: var(--color-action);
+  --timeline-dates-text: var(--color-text-muted);
+
+  /* Grupo de habilidades "Aprendiendo" (muted) */
+  --skill-group-muted-title: var(--color-text-muted);
+
+  /* Tarjeta de investigación */
+  --research-card-surface: var(--surface-secundario);
+
+  /* Tarjeta de videojuego */
+  --game-card-bg: var(--color-bg);
 }
