@@ -68,7 +68,7 @@
   --font-h2: clamp(1.75rem, 1.3rem + 1.9vw, 2.5rem);    /* 28 → 40 px */
   --font-h3: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);    /* 20 → 24 px */
   --font-h4: 1.25rem;
-  --font-brand: clamp(1.25rem, 1rem + 1vw, 2rem); /* nombre del header: 20 → 32 px */
+  --font-brand: clamp(1.75rem, 1.5rem + 1vw, 2rem); /* nombre del header: 28 → 32 px */
   --font-body: 1rem;
   --font-small: 0.875rem;
   --font-xsmall: 0.75rem; /* solo metadatos, nunca párrafos */
@@ -126,9 +126,8 @@
   --nav-link-active-bg: var(--color-nav-active-bg);
   --nav-link-active-text: var(--color-bg);   /* crema sobre azul oscuro */
 
-  /* Botón "Menú" (solo celular) */
+  /* Botón "Menú" (solo celular, solo ícono) */
   --menu-toggle-text: var(--color-text);
-  --menu-toggle-border: var(--color-border);
 
   /* Footer */
   --footer-bg: var(--color-bg);
@@ -196,6 +195,9 @@
   /* Panel "Herramientas y métodos" */
   --tools-panel-surface: var(--surface-principal);
   --tools-panel-border: var(--card-border);
+
+  /* Esferas y botón de pausa del carrusel de herramientas */
+  --tools-dot: var(--color-action);
 
   /* Grupo de habilidades "Aprendiendo" (muted) */
   --skill-group-muted-text: var(--color-text-muted);   /* 6.5:1 sobre el panel verde */

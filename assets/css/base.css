@@ -125,6 +125,23 @@ main:focus {
   border: 0;
 }
 
+/* ---------- Utilidad: texto oculto SOLO en celular ----------
+   En celular se ve solo el ícono; el texto lo sigue leyendo el
+   lector de pantalla. Desde 768 px el texto se ve normal. */
+@media (max-width: 767px) {
+  .visually-hidden-mobile {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+}
+
 /* ---------- Movimiento reducido ----------
    Si la persona pidió menos animación en su sistema, la quitamos. */
 @media (prefers-reduced-motion: reduce) {

@@ -16,8 +16,8 @@ Se publica en GitHub Pages: <https://kmaxare.github.io>
 | `casos/<caso>/index.html` | Una página por caso de estudio. |
 | `catalogo/index.html` | Catálogo de componentes (no se indexa en buscadores). |
 | `assets/css/` | `tokens.css` → `base.css` → `layout.css` → `components.css`. |
-| `assets/js/` | JavaScript mínimo y opcional (menú móvil, flechas del carrusel). |
-| `assets/img/` | Imágenes en WebP. |
+| `assets/js/` | JavaScript mínimo y opcional (menú móvil, carrusel de casos, carrusel de herramientas). |
+| `assets/img/` | Imágenes en WebP (`juegos/`, `herramientas/`, `casos/`). |
 | `iconograpy/` | Íconos SVG originales (Font Awesome Free, licencia CC BY 4.0). |
 | `.nojekyll` | Le indica a GitHub Pages que publique los archivos tal cual. |
 

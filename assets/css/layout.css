@@ -85,14 +85,16 @@
 
 /* Botón "Menú". Empieza con el atributo hidden en el HTML:
    menu.js lo muestra. Sin JavaScript nunca aparece. */
+/* Solo el ícono (como en Figma). El texto "Menú" está en el HTML
+   con .visually-hidden: no se ve, pero el lector de pantalla lo lee. */
 .menu-toggle {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
+  justify-content: center;
+  min-width: 44px;              /* área táctil mínima 44 × 44 */
   min-height: 44px;
-  padding: var(--space-2) var(--space-4);
-  border: var(--stroke-1) solid var(--menu-toggle-border);
-  border-radius: var(--radius-none);  /* esquinas rectas, como en Figma */
+  padding: var(--space-2);
+  border: 0;
   background: none;
   color: var(--menu-toggle-text);
   font: inherit;
@@ -105,8 +107,8 @@
 }
 
 .menu-toggle__icon {
-  width: 1.25rem;
-  height: 1.25rem;
+  width: 1.5rem;
+  height: 1.5rem;
   fill: currentColor;           /* el ícono toma el color del texto */
 }
 
@@ -249,7 +251,9 @@
 
 .hero__media {
   order: -1;                    /* la foto va primero (arriba en celular, izquierda en escritorio) */
-  max-width: 12rem;             /* en celular la foto es pequeña para que el título se vea sin hacer scroll */
+  justify-self: center;         /* centrada en celular */
+  width: 100%;
+  max-width: 20rem;
 }
 
 /* ".hero__media .placeholder" (dos clases) gana a ".placeholder" de
@@ -277,9 +281,11 @@
   font-weight: 500;
 }
 
+/* Celular: botones centrados, uno debajo del otro. Escritorio: en fila. */
 .hero__actions {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: center;
   gap: var(--space-3);
 }
 
@@ -291,6 +297,11 @@
 
   .hero__media {
     max-width: none;
+  }
+
+  .hero__actions {
+    flex-direction: row;
+    align-items: center;
   }
 }
 
@@ -377,6 +388,107 @@
 
 .tools-panel__title {
   font-size: var(--font-h4);
+}
+
+/* --- Carrusel de herramientas ---
+   Sin JavaScript: las 4 diapositivas una debajo de otra.
+   Con tools-carousel.js (clase tools-panel--js): una a la vez. */
+.tools-panel__slides {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-7);
+}
+
+.tools-slide {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* Ilustraciones (como en Figma): pequeña arriba a la izquierda,
+   mediana arriba a la derecha y grande abajo al centro.
+   Para cambiar tamaños, edita los max-width de cada una. */
+.tools-slide__art {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-areas:
+    "s m"
+    "l l";
+  align-items: center;
+  justify-items: center;
+}
+
+/* Dos clases para ganarle a .placeholder (16 / 10) de components.css */
+.tools-slide__art .tools-slide__img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+}
+
+.tools-slide__img--s { grid-area: s; max-width: 3.5rem; }
+.tools-slide__img--m { grid-area: m; max-width: 5.5rem; }
+.tools-slide__img--l { grid-area: l; max-width: 8.5rem; margin-top: calc(-1 * var(--space-5)); }
+
+/* Con JS: todas las diapositivas en la MISMA celda de la grilla y solo
+   la activa visible. Así el panel mide lo de la más alta y no "salta". */
+.tools-panel--js .tools-panel__slides {
+  display: grid;
+}
+
+.tools-panel--js .tools-slide {
+  grid-area: 1 / 1;
+  transition: opacity 0.4s, visibility 0.4s;   /* aparece suavemente */
+}
+
+.tools-panel--js .tools-slide:not(.is-active) {
+  opacity: 0;
+  visibility: hidden;           /* también la oculta para lectores de pantalla */
+}
+
+/* Controles: pausa + esferas, centrados abajo */
+.tools-panel__controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Cada esfera es un botón de 44 × 44 (área táctil);
+   el círculo visible de 12 px se dibuja con ::before */
+.tools-panel__dot,
+.tools-panel__pause {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--tools-dot);
+  cursor: pointer;
+}
+
+.tools-panel__dot::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border: var(--stroke-2) solid var(--tools-dot);
+  border-radius: var(--radius-full);
+}
+
+/* Esfera activa: rellena */
+.tools-panel__dot[aria-current="true"]::before {
+  background-color: var(--tools-dot);
+}
+
+/* Botón pausa: muestra ⏸ mientras avanza y ▶ cuando está en pausa */
+.tools-panel__icon-play,
+.tools-panel--paused .tools-panel__icon-pause {
+  display: none;
+}
+
+.tools-panel--paused .tools-panel__icon-play {
+  display: block;
 }
 
 @media (min-width: 1024px) {
@@ -487,6 +599,9 @@
    Ancho de cada tarjeta: 88 % en celular, 85 % desde 768 px
    (se asoma la siguiente para que se note que hay más). */
 .carousel__track {
+  position: relative;              /* mantiene DENTRO del carrusel los textos ocultos
+                                      (visually-hidden) de "Leer caso"; sin esto
+                                      empujan la página hacia la derecha en celular */
   display: flex;
   gap: var(--space-5);
   margin: 0;
