@@ -2,3 +2,9 @@
 Thumbs.db
 .DS_Store
 .vscode/
+
+# Archivos de trabajo con Claude Code (no forman parte de la página)
+CLAUDE.md
+.claude/
+referencias/
+primer-mensaje.md
