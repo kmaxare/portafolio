@@ -1,31 +1,30 @@
 ---
 paths:
-  - "_includes/**"
-  - "_layouts/**"
+  - "**/*.html"
   - "assets/js/**"
-  - "index.html"
 ---
 
 # Componentes, secciones y JavaScript
 
-## Catálogo (`_includes/components/`)
+## Catálogo de componentes
 
-Cada componente: include con parámetros + bloque en `components.css` + estados `:hover`, `:focus-visible` y `[aria-current]` si aplica. Todos aparecen en `/catalogo/`.
+No hay includes: cada componente es un **bloque de HTML con su clase BEM** que se copia donde se usa. Los "parámetros" son las partes que cambian entre copias; las variantes son modificadores (`button--primary`).
+Cada componente: bloque HTML + bloque en `components.css` + estados `:hover`, `:focus-visible` y `[aria-current]` si aplica. Todos aparecen en `catalogo/index.html`, que sirve de referencia para copiarlos.
 
 | Componente | Parámetros | Notas |
 |---|---|---|
 | `button` | `label`, `href`, `variant` (`primary`·`ghost`·`outline`), `icon`, `download` | `<a>` si hay `href`. 44×44 px mínimo. En Figma: normal/pointed/select. |
 | `tag` | `label`, `variant` (`solid`·`outline`·`soft`) | Texto oscuro, nunca blanco. |
 | `section-header` | `id`, `title`, `intro` | `h2` **arriba** del contenido. |
-| `case-card` | ítem de `cases.yml` | Imagen, eyebrow, `h3` (título del problema), resumen, "Mi rol", tags, "Leer caso" con texto accesible único, `confidential-note` si aplica. Superficie según `accent`. |
-| `timeline-item` | ítem de `experience.yml` | Dentro de un `<ol>`. Línea y punto con `::before`, decorativos. |
+| `case-card` | datos del caso | Imagen, eyebrow, `h3` (título del problema), resumen, "Mi rol", tags, "Leer caso" con texto accesible único, `confidential-note` si aplica. Superficie según `accent`. |
+| `timeline-item` | datos del cargo | Dentro de un `<ol>`. Línea y punto con `::before`, decorativos. |
 | `skill-group` | `title`, `items`, `muted` | `h4` + `<ul>`. "Aprendiendo" con `muted` (tags outline). Sin logos ni barras. |
 | `stat` | `value`, `label` | Cifra grande + etiqueta. |
-| `research-card` | ítem de `research.yml` | Preparada para lista tipo blog futura (fecha + etiqueta). Título en `<span lang="en">` si `title_lang: en`. |
-| `game-card` | ítem de `games.yml` | Más pequeña y simple que `case-card`. |
+| `research-card` | datos de la investigación | Preparada para lista tipo blog futura (fecha + etiqueta). Título en `<span lang="en">` si `title_lang: en`. |
+| `game-card` | datos del juego | Más pequeña y simple que `case-card`. |
 | `contact-link` | `label`, `href`, `icon` | Texto siempre visible, también en móvil. |
 | `confidential-note` | — | Texto fijo, contraste AA. |
-| `icon` | `name` | SVG inline, `aria-hidden="true"`, `currentColor`: mail, download, linkedin, github, arrow-left, arrow-right, menu, close, external. |
+| `icon` | `name` | SVG inline copiado de `iconograpy/` (con su comentario de licencia), `aria-hidden="true"`, `fill="currentColor"`: mail, download, linkedin, github, arrow-left, arrow-right, menu, close, external. |
 
 ## Secciones
 
@@ -34,7 +33,7 @@ Cada componente: include con parámetros + bloque en `components.css` + estados 
 - **Experiencia:** `h3` empleador + `<ol>` de `timeline-item` + "Herramientas y métodos": 4 `skill-group` visibles (4 col → 2×2 → 1 col). **No es carrusel.**
 - **Investigación:** `research-card`. Formas decorativas con CSS, `aria-hidden`, ocultas bajo 768 px.
 - **Contacto:** `h2` "¡Conectemos!", frase, correo grande (`mailto:`, `overflow-wrap: anywhere`), `contact-link`s.
-- **Footer:** © año, "Hecho con Jekyll, HTML y CSS · Ver el código".
+- **Footer:** © año, "Hecho con HTML y CSS · Ver el código".
 
 ## Carrusel de casos
 

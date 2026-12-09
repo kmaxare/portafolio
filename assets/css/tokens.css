@@ -63,7 +63,7 @@
 
   /* Tipografía: clamp() hace que el tamaño crezca con la pantalla
      entre un mínimo (móvil) y un máximo (escritorio). */
-  --font-family: "Alexandria", system-ui, sans-serif;
+  --font-family: "Manrope", system-ui, sans-serif;
   --font-h1: clamp(2.125rem, 1.5rem + 2.6vw, 3.625rem); /* 34 → 58 px */
   --font-h2: clamp(1.75rem, 1.3rem + 1.9vw, 2.5rem);    /* 28 → 40 px */
   --font-h3: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);    /* 20 → 24 px */

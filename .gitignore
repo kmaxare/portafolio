@@ -1,9 +1,4 @@
-# Lo que genera Jekyll al compilar (se vuelve a crear solo)
-_site/
-.jekyll-cache/
-.jekyll-metadata
-.sass-cache/
-
-# Dependencias locales de Ruby
-.bundle/
-vendor/
+# Archivos del sistema y del editor
+Thumbs.db
+.DS_Store
+.vscode/

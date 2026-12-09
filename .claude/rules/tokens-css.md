@@ -34,7 +34,7 @@ Cambiar un primitivo o un semántico actualiza todo el sitio.
   --radius-none: 0; --radius-1: 12px; --radius-2: 24px; --radius-full: 999px;
   --stroke-1: 1px; --stroke-2: 2px;
 
-  --font-family: "Alexandria", system-ui, sans-serif;
+  --font-family: "Manrope", system-ui, sans-serif;
   --font-h1: clamp(2.125rem, 1.5rem + 2.6vw, 3.625rem); /* 34 → 58 */
   --font-h2: clamp(1.75rem, 1.3rem + 1.9vw, 2.5rem);    /* 28 → 40 */
   --font-h3: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);    /* 20 → 24 */

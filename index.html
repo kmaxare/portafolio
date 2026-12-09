@@ -1,7 +1,47 @@
----
-layout: default
----
+<!doctype html>
+<html lang="es">
+<head>
+  <!-- COPIA: head (igual en todas las páginas; cambian title, description, og:* y las rutas ../) -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<!-- Provisional (fase 1): solo para comprobar que el layout funciona.
-     En las siguientes fases cada sección será un {% include %}. -->
-<h1>Diseñador UX/UI y desarrollador full stack</h1>
+  <title>Kevin Arenas · Diseñador UX/UI y desarrollador full stack</title>
+  <meta name="description" content="Diseñador UX/UI y desarrollador full stack en Lima, Perú.">
+
+  <!-- Open Graph: cómo se ve el enlace al compartirlo (LinkedIn, WhatsApp...) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_PE">
+  <meta property="og:site_name" content="Kevin Arenas">
+  <meta property="og:title" content="Kevin Arenas · Diseñador UX/UI y desarrollador full stack">
+  <meta property="og:description" content="Diseñador UX/UI y desarrollador full stack en Lima, Perú.">
+  <meta property="og:url" content="https://kmaxare.github.io/">
+  <!-- TODO: og:image (imagen 1200×630 para compartir) -->
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <!-- Fuente: preconnect adelanta la conexión; display=swap muestra texto aunque la fuente no haya cargado -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&display=swap">
+
+  <!-- El orden importa: tokens primero porque los demás archivos los usan -->
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <!-- FIN COPIA: head -->
+</head>
+<body>
+  <!-- Primer elemento enfocable: permite saltar el menú con el teclado -->
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <!-- Fase 2: aquí va el header (COPIA) -->
+
+  <main id="contenido" tabindex="-1">
+    <!-- Provisional (fase 1): solo para comprobar que los estilos cargan. -->
+    <h1>Diseñador UX/UI y desarrollador full stack</h1>
+  </main>
+
+  <!-- Fase 2: aquí va el footer (COPIA) -->
+</body>
+</html>
