@@ -134,5 +134,43 @@
   --footer-border: var(--color-border);
   --footer-text: var(--color-text-muted);
 
-  /* (Fase 3: botones, tags, tarjetas...) */
+  /* Botón primary (acción principal: "Descargar CV") */
+  --button-primary-bg: var(--color-action);
+  --button-primary-bg-hover: var(--color-action-hover);
+  --button-primary-text: var(--color-on-action);
+
+  /* Botón ghost (acción secundaria, sin fondo: "Ver casos") */
+  --button-ghost-text: var(--color-link);
+  --button-ghost-text-hover: var(--color-action-hover);
+
+  /* Botón outline (con borde) */
+  --button-outline-border: var(--color-border);
+  --button-outline-text: var(--color-text);
+  --button-outline-bg-hover: var(--surface-principal);
+
+  /* Tags */
+  --tag-solid-bg: var(--color-tag-bg);
+  --tag-solid-text: var(--color-tag-text);
+  --tag-outline-border: var(--color-border);
+  --tag-outline-text: var(--color-text);
+  --tag-soft-bg: var(--surface-principal);
+  --tag-soft-text: var(--color-tag-text-soft);
+
+  /* Encabezado de sección */
+  --section-intro-text: var(--color-text-muted);
+
+  /* Cifra destacada */
+  --stat-value-text: var(--color-text-strong);
+  --stat-label-text: var(--color-text-muted);
+
+  /* Enlace de contacto */
+  --contact-link-text: var(--color-text);
+  --contact-link-text-hover: var(--color-link);
+
+  /* Nota de confidencialidad */
+  --confidential-bg: var(--surface-secundario);
+  --confidential-text: var(--color-text);
+  --confidential-border: var(--color-border);
+
+  /* (Fase 3b: tarjetas) */
 }

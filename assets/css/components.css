@@ -1,5 +1,213 @@
 /* =========================================================
-   COMPONENTES: un bloque por componente, en el mismo orden
-   que el catálogo (button, tag, section-header, case-card...).
-   Se llena desde la fase 3.
+   COMPONENTES
+   Un bloque por componente, en el mismo orden que el catálogo
+   (catalogo/index.html), donde está el HTML listo para copiar.
+
+   Índice:
+     1. icon
+     2. button
+     3. tag
+     4. section-header
+     5. stat
+     6. contact-link
+     7. confidential-note
+     (fase 3b: case-card, timeline-item, skill-group,
+      research-card, game-card)
+
+   Nombres BEM: .bloque, .bloque__elemento, .bloque--variante
+   Colores: tokens de la "Capa 3" en tokens.css.
    ========================================================= */
+
+
+/* ---------- 1. icon ----------
+   SVG inline de Font Awesome (carpeta iconograpy/).
+   Mide lo mismo que el texto (1em) y toma su color (currentColor).
+   Uso: <svg class="icon" viewBox="0 0 640 640" aria-hidden="true" focusable="false">...</svg>
+   Para un ícono más grande: style="font-size: 1.5rem" o una clase propia. */
+.icon {
+  width: 1em;
+  height: 1em;
+  flex-shrink: 0;               /* no se aplasta dentro de un flex */
+  fill: currentColor;
+}
+
+
+/* ---------- 2. button ----------
+   <a> si lleva a otra página o archivo, <button> si hace una acción.
+   Variantes: button--primary · button--ghost · button--outline
+   Estados de Figma: normal = reposo · pointed = :hover · select = :active */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);          /* espacio entre ícono y texto */
+  min-height: 44px;             /* área táctil mínima */
+  padding: var(--space-3) var(--space-6);
+  border: var(--stroke-1) solid transparent;
+  border-radius: var(--radius-none);  /* esquinas rectas, como en Figma */
+  background: none;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* Al presionar (estado "select" de Figma): se hunde 1 px */
+.button:active {
+  transform: translateY(1px);
+}
+
+/* primary: fondo rojo, texto blanco */
+.button--primary {
+  background-color: var(--button-primary-bg);
+  color: var(--button-primary-text);
+}
+
+.button--primary:hover {
+  background-color: var(--button-primary-bg-hover);
+  color: var(--button-primary-text);
+}
+
+/* ghost: sin fondo ni borde; al pasar el mouse se subraya */
+.button--ghost {
+  padding-inline: var(--space-2);
+  color: var(--button-ghost-text);
+}
+
+.button--ghost:hover {
+  color: var(--button-ghost-text-hover);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* outline: borde oscuro; al pasar el mouse se rellena verde claro */
+.button--outline {
+  border-color: var(--button-outline-border);
+  color: var(--button-outline-text);
+}
+
+.button--outline:hover {
+  background-color: var(--button-outline-bg-hover);
+  color: var(--button-outline-text);
+}
+
+
+/* ---------- 3. tag ----------
+   Etiqueta en forma de píldora. Texto siempre oscuro (nunca blanco).
+   Variantes: tag--solid · tag--outline · tag--soft
+   Para una lista de tags, usa <ul class="tag-list"> con un <li> por tag. */
+.tag {
+  display: inline-block;
+  padding: var(--space-1) var(--space-3);
+  border: var(--stroke-1) solid transparent;
+  border-radius: var(--radius-full);
+  font-size: var(--font-small);
+  font-weight: 500;
+  line-height: var(--line-height-body);
+}
+
+.tag--solid {
+  background-color: var(--tag-solid-bg);
+  color: var(--tag-solid-text);
+}
+
+.tag--outline {
+  border-color: var(--tag-outline-border);
+  color: var(--tag-outline-text);
+}
+
+.tag--soft {
+  background-color: var(--tag-soft-bg);
+  color: var(--tag-soft-text);
+}
+
+/* Lista de tags: en fila y bajan de línea si no caben */
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: 0;
+  list-style: none;
+}
+
+
+/* ---------- 4. section-header ----------
+   Título (h2) de cada sección, siempre ARRIBA del contenido,
+   con un párrafo de introducción opcional. */
+.section-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-width: 48rem;             /* líneas no demasiado largas para leer */
+  margin-bottom: var(--space-7);
+}
+
+.section-header__intro {
+  color: var(--section-intro-text);
+}
+
+
+/* ---------- 5. stat ----------
+   Cifra grande + etiqueta. Se usa en Investigación.
+   Para varias cifras juntas, usa <ul class="stat-list">. */
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.stat__value {
+  color: var(--stat-value-text);
+  font-size: var(--font-h2);
+  font-weight: 700;
+  line-height: var(--line-height-heading);
+}
+
+.stat__label {
+  color: var(--stat-label-text);
+  font-size: var(--font-small);
+}
+
+/* Lista de cifras: en fila y bajan de línea si no caben */
+.stat-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6) var(--space-8);
+  padding: 0;
+  list-style: none;
+}
+
+
+/* ---------- 6. contact-link ----------
+   Ícono + texto. El texto se ve siempre, también en celular. */
+.contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;             /* área táctil mínima */
+  color: var(--contact-link-text);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.contact-link .icon {
+  font-size: 1.25rem;           /* ícono un poco más grande que el texto */
+}
+
+.contact-link:hover {
+  color: var(--contact-link-text-hover);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+
+/* ---------- 7. confidential-note ----------
+   Aviso fijo para el caso bajo acuerdo de confidencialidad.
+   El texto no cambia: copia el HTML del catálogo tal cual. */
+.confidential-note {
+  padding: var(--space-3) var(--space-4);
+  border-left: var(--stroke-2) solid var(--confidential-border);
+  background-color: var(--confidential-bg);
+  color: var(--confidential-text);
+  font-size: var(--font-small);
+}
