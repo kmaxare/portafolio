@@ -202,6 +202,7 @@
 
   /* Tarjeta de investigación */
   --research-card-surface: var(--surface-secundario);
+  --research-shape: var(--surface-principal);   /* formas decorativas de fondo */
 
   /* Tarjeta de videojuego */
   --game-card-bg: var(--color-bg);

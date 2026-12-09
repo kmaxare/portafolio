@@ -360,7 +360,7 @@
     <!-- ===== research-card ===== -->
     <section class="catalog__item" aria-labelledby="c-research-card">
       <h2 id="c-research-card">research-card</h2>
-      <p class="catalog__description">Tarjeta de investigación, preparada para una futura lista tipo blog (etiqueta · fecha arriba). Título en inglés dentro de <code>&lt;span lang="en"&gt;</code>. Sin enlace hasta que el artículo esté publicado.</p>
+      <p class="catalog__description">Tarjeta de investigación, preparada para una futura lista tipo blog (etiqueta · fecha arriba, en mayúsculas). En la página principal va centrada sobre formas decorativas (ver <code>research__stage</code> en index.html). Título en inglés dentro de <code>&lt;span lang="en"&gt;</code>. Sin enlace hasta que el artículo esté publicado.</p>
       <div class="catalog__example catalog__example--column">
         <article class="research-card">
           <p class="research-card__meta">Tesis de maestría · PUCP · <time datetime="2026-11">Nov. 2026</time></p>
@@ -370,6 +370,7 @@
             <p>Con datos de PISA 2022 de 3,720 estudiantes rurales, combinamos análisis factorial, teoría de respuesta al ítem y análisis de clases latentes. Identificamos 4 perfiles de rendimiento, con una brecha de 91.5 puntos entre el más alto y el más bajo.</p>
             <p>Lo más revelador: los colegios públicos rurales no comparten una misma desventaja. El grupo más grande (37%) es el más motivado y creativo, pero tiene los menores recursos familiares y la menor alfabetización financiera.</p>
           </div>
+          <!-- Cifras destacadas. Para quitarlas, borra esta lista completa -->
           <ul class="stat-list">
             <li class="stat">
               <span class="stat__value">3,720</span>
@@ -386,9 +387,10 @@
           </ul>
           <ul class="research-card__details">
             <li>EFA · IRT · LCA · PISA 2022</li>
-            <li>Presentado en WAIMLAp 2026, IA-PUCP (Lima)</li>
             <li>Maestría: sustentación prevista en 2027</li>
           </ul>
+          <!-- Sin enlace hasta que el artículo esté publicado -->
+          <p class="research-card__venue">Presentado en WAIMLAp 2026, IA-PUCP (Lima)</p>
         </article>
       </div>
     </section>

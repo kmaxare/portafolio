@@ -108,10 +108,9 @@
       </div>
     </section>
 
-    <!-- PROVISIONAL: títulos de prueba para el menú. Cada uno se reemplaza en su fase. -->
+    <!-- PROVISIONAL: título de prueba para el menú. Se reemplaza en la fase 7. -->
     <div class="container">
       <h2 id="casos" style="margin-top: 50vh">Casos</h2>
-      <h2 id="investigacion" style="margin: 50vh 0">Investigación</h2>
     </div>
     <!-- FIN PROVISIONAL -->
 
@@ -220,6 +219,64 @@
           </div>
 
         </div>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         SECCIÓN: Investigación
+         Tarjeta centrada con formas decorativas detrás (solo desde 768 px).
+         Para agregar otra investigación, copia el <article class="research-card">.
+         =================================================== -->
+    <section class="section" id="investigacion" aria-labelledby="investigacion-titulo">
+      <div class="container container--narrow">
+
+        <div class="section-header">
+          <h2 id="investigacion-titulo">Investigación</h2>
+        </div>
+
+        <div class="research__stage">
+          <!-- Formas decorativas: solo adorno, ocultas para lectores de pantalla -->
+          <div class="research__shapes" aria-hidden="true">
+            <span class="shape shape--rect"></span>
+            <span class="shape shape--dot"></span>
+            <span class="shape shape--triangle-top"></span>
+            <span class="shape shape--circle"></span>
+            <span class="shape shape--trapezoid"></span>
+            <span class="shape shape--square"></span>
+          </div>
+
+          <article class="research-card">
+            <p class="research-card__meta">Tesis de maestría · PUCP · <time datetime="2026-11">Nov. 2026</time></p>
+            <h3><span lang="en">Latent Profiles of Academic Achievement Among Rural Students in Peru: An Integrated EFA–IRT–LCA Analysis of PISA Data</span></h3>
+            <p class="research-card__credits">Con Eric Raphael Huiza Pereyra (asesor)</p>
+            <div class="research-card__summary">
+              <p>Con datos de PISA 2022 de 3,720 estudiantes rurales, combinamos análisis factorial, teoría de respuesta al ítem y análisis de clases latentes. Identificamos 4 perfiles de rendimiento, con una brecha de 91.5 puntos entre el más alto y el más bajo.</p>
+              <p>Lo más revelador: los colegios públicos rurales no comparten una misma desventaja. El grupo más grande (37%) es el más motivado y creativo, pero tiene los menores recursos familiares y la menor alfabetización financiera.</p>
+            </div>
+            <!-- Cifras destacadas. Para quitarlas, borra esta lista completa -->
+            <ul class="stat-list">
+              <li class="stat">
+                <span class="stat__value">3,720</span>
+                <span class="stat__label">estudiantes rurales</span>
+              </li>
+              <li class="stat">
+                <span class="stat__value">4</span>
+                <span class="stat__label">perfiles de rendimiento</span>
+              </li>
+              <li class="stat">
+                <span class="stat__value">91.5</span>
+                <span class="stat__label">puntos de brecha (TODO: área de PISA)</span>
+              </li>
+            </ul>
+            <ul class="research-card__details">
+              <li>EFA · IRT · LCA · PISA 2022</li>
+              <li>Maestría: sustentación prevista en 2027</li>
+            </ul>
+            <!-- Sin enlace hasta que el artículo esté publicado -->
+            <p class="research-card__venue">Presentado en WAIMLAp 2026, IA-PUCP (Lima)</p>
+          </article>
+        </div>
+
       </div>
     </section>
 

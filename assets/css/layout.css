@@ -10,6 +10,7 @@
      7. Presentación (hero)
      8. Contacto
      9. Experiencia
+    10. Investigación (formas decorativas)
 
    Punto de quiebre único: 768 px (celular → escritorio).
    Colores y medidas: se cambian en tokens.css, no aquí.
@@ -379,5 +380,98 @@
   .experience__grid {
     grid-template-columns: 2fr 1fr;
     align-items: start;
+  }
+}
+
+
+/* ---------- 10. Investigación ----------
+   La tarjeta va centrada y, detrás, formas decorativas verdes
+   (como en Figma). Las formas son <span> vacíos dentro de un
+   <div aria-hidden="true">: los lectores de pantalla las ignoran.
+   En celular (menos de 768 px) las formas se ocultan.
+   Para mover una forma, cambia su top/left/right/bottom;
+   para cambiar su tamaño, width/height. */
+.research__stage {
+  position: relative;           /* las formas se posicionan respecto a este bloque */
+}
+
+.research__stage .research-card {
+  position: relative;
+  z-index: 1;                   /* la tarjeta queda por encima de las formas */
+  max-width: 38rem;
+  margin-inline: auto;          /* centrada */
+}
+
+.research__shapes {
+  display: none;                /* oculto en celular */
+}
+
+@media (min-width: 768px) {
+  .research__stage {
+    padding-block: var(--space-8);  /* deja ver las formas arriba y abajo */
+  }
+
+  .research__shapes {
+    display: block;
+    position: absolute;
+    inset: 0;                   /* ocupa todo el bloque */
+  }
+
+  /* Estilo común: todas las formas son verde claro */
+  .shape {
+    position: absolute;
+    background-color: var(--research-shape);
+  }
+
+  /* Rectángulo arriba a la izquierda */
+  .shape--rect {
+    top: 0;
+    left: 0;
+    width: 11rem;
+    height: 5rem;
+  }
+
+  /* Círculo pequeño arriba al centro (asoma detrás de la tarjeta) */
+  .shape--dot {
+    top: var(--space-3);
+    left: 50%;
+    width: 6rem;
+    height: 6rem;
+    border-radius: var(--radius-full);
+  }
+
+  /* Triángulo arriba a la derecha */
+  .shape--triangle-top {
+    top: 0;
+    right: 0;
+    width: 6.5rem;
+    height: 10rem;
+    clip-path: polygon(100% 0, 100% 100%, 0 100%);  /* recorta el rectángulo en triángulo */
+  }
+
+  /* Círculo grande abajo a la izquierda */
+  .shape--circle {
+    bottom: 0;
+    left: 0;
+    width: 16rem;
+    height: 16rem;
+    border-radius: var(--radius-full);
+  }
+
+  /* Trapecio abajo al centro (asoma debajo de la tarjeta) */
+  .shape--trapezoid {
+    bottom: var(--space-5);
+    left: 56%;
+    width: 10rem;
+    height: 5rem;
+    clip-path: polygon(20% 0, 80% 0, 100% 100%, 0 100%);
+  }
+
+  /* Cuadrado abajo a la derecha */
+  .shape--square {
+    bottom: 0;
+    right: 0;
+    width: 7.5rem;
+    height: 7.5rem;
   }
 }

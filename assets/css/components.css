@@ -400,7 +400,7 @@
 
 /* ---------- 12. research-card ----------
    Tarjeta de investigación. Pensada para que en el futuro
-   haya varias en lista (tipo blog): fecha + etiqueta arriba.
+   haya varias en lista (tipo blog): etiqueta + fecha arriba.
    Si el título está en inglés, va dentro de <span lang="en">
    para que el lector de pantalla lo pronuncie bien. */
 .research-card {
@@ -414,18 +414,21 @@
 
 @media (min-width: 768px) {
   .research-card {
-    padding: var(--space-8);
+    padding: var(--space-7);
   }
 }
 
-/* Etiqueta · fecha */
+/* Etiqueta · fecha: en MAYÚSCULAS y negrita, como en Figma */
 .research-card__meta {
-  color: var(--card-eyebrow-text);
-  font-size: var(--font-small);
-  font-weight: 500;
+  color: var(--color-text-strong);
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;    /* el HTML sigue en minúsculas: se lee normal */
 }
 
 .research-card__credits {
+  margin-top: calc(-1 * var(--space-3));  /* pegado al título */
   color: var(--card-eyebrow-text);
   font-size: var(--font-small);
 }
@@ -435,10 +438,9 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
-  max-width: 48rem;
 }
 
-/* Métodos, dónde se presentó y estado: texto pequeño al final */
+/* Métodos y estado: texto pequeño */
 .research-card__details {
   display: flex;
   flex-direction: column;
@@ -446,6 +448,13 @@
   padding: 0;
   font-size: var(--font-small);
   list-style: none;
+}
+
+/* Dónde se presentó: al final, alineado a la derecha (como en Figma) */
+.research-card__venue {
+  font-size: var(--font-small);
+  font-weight: 500;
+  text-align: right;
 }
 
 
