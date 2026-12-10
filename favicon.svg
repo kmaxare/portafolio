@@ -1,8 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- Favicon "KA": iniciales de Kevin Arenas.
-       Fondo: --typography-400 · Letras: --principal-200 -->
-  <rect width="64" height="64" fill="#292B45"/>
-  <text x="32" y="44" text-anchor="middle"
-        font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700"
-        letter-spacing="-1" fill="#82D8D0">KA</text>
+<svg width="96" height="96" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+<mask id="path-1-inside-1_85_1035" fill="white">
+<path d="M0 0H96V96H0V0Z"/>
+</mask>
+<path d="M0 0H96V96H0V0Z" fill="white" fill-opacity="0.83"/>
+<path d="M0 0V-6H-6V0H0ZM96 0H102V-6H96V0ZM96 96V102H102V96H96ZM0 96H-6V102H0V96ZM0 0V6H96V0V-6H0V0ZM96 0H90V96H96H102V0H96ZM96 96V90H0V96V102H96V96ZM0 96H6V0H0H-6V96H0Z" fill="#191A2A" mask="url(#path-1-inside-1_85_1035)"/>
+<g clip-path="url(#clip0_85_1035)">
+<path d="M5 6H29L28.5 50L5 75V50V6Z" fill="#C5D7D2"/>
+<path d="M91.5 44L66 44.5L48 91H91.5V44Z" fill="#A8A3A3" stroke="#A8A3A3"/>
+<path d="M20.492 36.156H28.544V49.708L40.116 36.156H49.444L28.544 59.3V67H20.492V36.156ZM37.388 47.992L50.148 67H40.512L32.02 54.328L37.388 47.992ZM61.721 36.156H69.993L82.929 67H74.349L65.637 44.208L56.749 67H48.477L61.721 36.156ZM56.397 55.384H74.393V61.456H56.397V55.384Z" fill="#191A2A"/>
+</g>
+<defs>
+<clipPath id="clip0_85_1035">
+<rect width="84" height="84" fill="white" transform="translate(6 6)"/>
+</clipPath>
+</defs>
 </svg>

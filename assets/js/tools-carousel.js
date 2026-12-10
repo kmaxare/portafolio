@@ -1,7 +1,7 @@
 /* =========================================================
    CARRUSEL DE HERRAMIENTAS (mejora progresiva)
 
-   Sin este archivo: se ven los 4 grupos de herramientas uno debajo del otro.
+   Sin este archivo: se ven los grupos de herramientas uno debajo del otro.
 
    Con este archivo:
      - se ve un grupo a la vez y cambia solo cada 5 segundos;

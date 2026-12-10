@@ -49,7 +49,7 @@
     <div class="container site-header__inner">
 
       <!-- Nombre: enlace al inicio de la página (#top sube hasta arriba) -->
-      <a class="site-header__name" href="#top">Kevin Arenas</a>
+      <a class="site-header__name" href="#top"><img class="site-header__logo" src="favicon.svg" alt="" width="32" height="32">Kevin Arenas</a>
 
       <!-- Botón del menú en celular. Empieza oculto (hidden):
            menu.js lo muestra. Sin JavaScript, el menú se ve completo. -->
@@ -81,7 +81,7 @@
   <main id="contenido" tabindex="-1">
     <!-- ===================================================
          SECCIÓN: Presentación
-         Celular: foto arriba, texto abajo. Escritorio: foto | texto.
+         Celular: foto al lado del título, texto debajo. Escritorio: foto | texto.
          =================================================== -->
     <section class="section hero" id="inicio" aria-labelledby="presentacion-titulo">
       <div class="container container--narrow hero__inner">
@@ -96,8 +96,7 @@
               Ver casos
               <svg class="icon" viewBox="0 0 640 640" aria-hidden="true" focusable="false"><!--!Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path d="M566.6 342.6C579.1 330.1 579.1 309.8 566.6 297.3L406.6 137.3C394.1 124.8 373.8 124.8 361.3 137.3C348.8 149.8 348.8 170.1 361.3 182.6L466.7 288L96 288C78.3 288 64 302.3 64 320C64 337.7 78.3 352 96 352L466.7 352L361.3 457.4C348.8 469.9 348.8 490.2 361.3 502.7C373.8 515.2 394.1 515.2 406.6 502.7L566.6 342.7z"/></svg>
             </a>
-            <!-- TODO: subir el CV a assets/cv/Kevin-Arenas-Cancapa-CV.pdf (hasta entonces este enlace no funciona) -->
-            <a class="button button--primary" href="assets/cv/Kevin-Arenas-Cancapa-CV.pdf" download>
+            <a class="button button--primary" href="assets/cv/cv-kev.pdf" download>
               <svg class="icon" viewBox="0 0 640 640" aria-hidden="true" focusable="false"><!--!Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path d="M352 96C352 78.3 337.7 64 320 64C302.3 64 288 78.3 288 96L288 306.7L246.6 265.3C234.1 252.8 213.8 252.8 201.3 265.3C188.8 277.8 188.8 298.1 201.3 310.6L297.3 406.6C309.8 419.1 330.1 419.1 342.6 406.6L438.6 310.6C451.1 298.1 451.1 277.8 438.6 265.3C426.1 252.8 405.8 252.8 393.3 265.3L352 306.7L352 96zM160 384C124.7 384 96 412.7 96 448L96 480C96 515.3 124.7 544 160 544L480 544C515.3 544 544 515.3 544 480L544 448C544 412.7 515.3 384 480 384L433.1 384L376.5 440.6C345.3 471.8 294.6 471.8 263.4 440.6L206.9 384L160 384zM464 440C477.3 440 488 450.7 488 464C488 477.3 477.3 488 464 488C450.7 488 440 477.3 440 464C440 450.7 450.7 440 464 440z"/></svg>
               Descargar CV
             </a>
@@ -256,17 +255,14 @@
 
             <div class="tools-panel__slides">
               <!-- Diapositiva 1: Diseño UX/UI -->
-              <div class="tools-slide" role="group" aria-roledescription="diapositiva" aria-label="1 de 4: Diseño UX/UI">
+              <div class="tools-slide" role="group" aria-roledescription="diapositiva" aria-label="1 de 3: Diseño UX/UI">
                 <!-- Ilustraciones: pequeña, mediana y grande.
                      alt="" porque son decorativas: las herramientas ya están en la lista.
                      TODO: exportar de Figma y reemplazar cada placeholder por su <img>. -->
                 <div class="tools-slide__art">
-                  <!-- <img class="tools-slide__img tools-slide__img--s" src="assets/img/herramientas/diseno-s.webp" alt="" width="400" height="400" loading="lazy"> -->
-                  <div class="placeholder tools-slide__img tools-slide__img--s">TODO</div>
-                  <!-- <img class="tools-slide__img tools-slide__img--m" src="assets/img/herramientas/diseno-m.webp" alt="" width="400" height="400" loading="lazy"> -->
-                  <div class="placeholder tools-slide__img tools-slide__img--m">TODO</div>
-                  <!-- <img class="tools-slide__img tools-slide__img--l" src="assets/img/herramientas/diseno-l.webp" alt="" width="400" height="400" loading="lazy"> -->
-                  <div class="placeholder tools-slide__img tools-slide__img--l">TODO</div>
+                  <img class="tools-slide__img tools-slide__img--s" src="assets/img/herramientas/diseno/draw.webp" alt="draw io" width="400" height="400" loading="lazy">
+                  <img class="tools-slide__img tools-slide__img--m" src="assets/img/herramientas/diseno/excalidraw.webp" alt="excalidraw" width="400" height="400" loading="lazy">
+                  <img class="tools-slide__img tools-slide__img--l" src="assets/img/herramientas/diseno/figma.webp" alt="figma" width="400" height="400" loading="lazy">
                 </div>
                 <div class="skill-group">
                   <h4 class="skill-group__title">Diseño UX/UI</h4>
@@ -281,17 +277,14 @@
               </div>
 
               <!-- Diapositiva 2: Desarrollo -->
-              <div class="tools-slide" role="group" aria-roledescription="diapositiva" aria-label="2 de 4: Desarrollo">
+              <div class="tools-slide" role="group" aria-roledescription="diapositiva" aria-label="2 de 3: Desarrollo">
                 <!-- Ilustraciones: pequeña, mediana y grande.
                      alt="" porque son decorativas: las herramientas ya están en la lista.
                      TODO: exportar de Figma y reemplazar cada placeholder por su <img>. -->
                 <div class="tools-slide__art">
-                  <!-- <img class="tools-slide__img tools-slide__img--s" src="assets/img/herramientas/desarrollo-s.webp" alt="" width="400" height="400" loading="lazy"> -->
-                  <div class="placeholder tools-slide__img tools-slide__img--s">TODO</div>
-                  <!-- <img class="tools-slide__img tools-slide__img--m" src="assets/img/herramientas/desarrollo-m.webp" alt="" width="400" height="400" loading="lazy"> -->
-                  <div class="placeholder tools-slide__img tools-slide__img--m">TODO</div>
-                  <!-- <img class="tools-slide__img tools-slide__img--l" src="assets/img/herramientas/desarrollo-l.webp" alt="" width="400" height="400" loading="lazy"> -->
-                  <div class="placeholder tools-slide__img tools-slide__img--l">TODO</div>
+                  <img class="tools-slide__img tools-slide__img--s" src="assets/img/herramientas/desarrollo/docker.webp" alt="" width="400" height="400" loading="lazy">
+                  <img class="tools-slide__img tools-slide__img--m" src="assets/img/herramientas/desarrollo/git.webp" alt="" width="400" height="400" loading="lazy">
+                  <img class="tools-slide__img tools-slide__img--l" src="assets/img/herramientas/desarrollo/python.webp" alt="" width="400" height="400" loading="lazy">
                 </div>
                 <div class="skill-group">
                   <h4 class="skill-group__title">Desarrollo</h4>
@@ -311,17 +304,14 @@
               </div>
 
               <!-- Diapositiva 3: Datos e investigación -->
-              <div class="tools-slide" role="group" aria-roledescription="diapositiva" aria-label="3 de 4: Datos e investigación">
+              <div class="tools-slide" role="group" aria-roledescription="diapositiva" aria-label="3 de 3: Datos e investigación">
                 <!-- Ilustraciones: pequeña, mediana y grande.
                      alt="" porque son decorativas: las herramientas ya están en la lista.
                      TODO: exportar de Figma y reemplazar cada placeholder por su <img>. -->
                 <div class="tools-slide__art">
-                  <!-- <img class="tools-slide__img tools-slide__img--s" src="assets/img/herramientas/datos-s.webp" alt="" width="400" height="400" loading="lazy"> -->
-                  <div class="placeholder tools-slide__img tools-slide__img--s">TODO</div>
-                  <!-- <img class="tools-slide__img tools-slide__img--m" src="assets/img/herramientas/datos-m.webp" alt="" width="400" height="400" loading="lazy"> -->
-                  <div class="placeholder tools-slide__img tools-slide__img--m">TODO</div>
-                  <!-- <img class="tools-slide__img tools-slide__img--l" src="assets/img/herramientas/datos-l.webp" alt="" width="400" height="400" loading="lazy"> -->
-                  <div class="placeholder tools-slide__img tools-slide__img--l">TODO</div>
+                  <img class="tools-slide__img tools-slide__img--s" src="assets/img/herramientas/edu/python.webp" alt="" width="400" height="400" loading="lazy">
+                  <img class="tools-slide__img tools-slide__img--m" src="assets/img/herramientas/edu/Jupyter.webp" alt="" width="400" height="400" loading="lazy">
+                  <img class="tools-slide__img tools-slide__img--l" src="assets/img/herramientas/edu/pandas.webp" alt="" width="400" height="400" loading="lazy">
                 </div>
                 <div class="skill-group">
                   <h4 class="skill-group__title">Datos e investigación</h4>
@@ -332,28 +322,6 @@
                     <li>Análisis de clases latentes (LCA)</li>
                     <li>Datos de PISA</li>
                     <li>TODO: herramienta (R / Python / Mplus)</li>
-                  </ul>
-                </div>
-              </div>
-
-              <!-- Diapositiva 4: Aprendiendo -->
-              <div class="tools-slide" role="group" aria-roledescription="diapositiva" aria-label="4 de 4: Aprendiendo">
-                <!-- Ilustraciones: pequeña, mediana y grande.
-                     alt="" porque son decorativas: las herramientas ya están en la lista.
-                     TODO: exportar de Figma y reemplazar cada placeholder por su <img>. -->
-                <div class="tools-slide__art">
-                  <!-- <img class="tools-slide__img tools-slide__img--s" src="assets/img/herramientas/aprendiendo-s.webp" alt="" width="400" height="400" loading="lazy"> -->
-                  <div class="placeholder tools-slide__img tools-slide__img--s">TODO</div>
-                  <!-- <img class="tools-slide__img tools-slide__img--m" src="assets/img/herramientas/aprendiendo-m.webp" alt="" width="400" height="400" loading="lazy"> -->
-                  <div class="placeholder tools-slide__img tools-slide__img--m">TODO</div>
-                  <!-- <img class="tools-slide__img tools-slide__img--l" src="assets/img/herramientas/aprendiendo-l.webp" alt="" width="400" height="400" loading="lazy"> -->
-                  <div class="placeholder tools-slide__img tools-slide__img--l">TODO</div>
-                </div>
-                <div class="skill-group skill-group--muted">
-                  <h4 class="skill-group__title">Aprendiendo</h4>
-                  <ul class="skill-group__list">
-                    <li>SQL avanzado</li>
-                    <li>Machine learning</li>
                   </ul>
                 </div>
               </div>
@@ -370,7 +338,6 @@
               <button class="tools-panel__dot" type="button" aria-label="Mostrar Diseño UX/UI"></button>
               <button class="tools-panel__dot" type="button" aria-label="Mostrar Desarrollo"></button>
               <button class="tools-panel__dot" type="button" aria-label="Mostrar Datos e investigación"></button>
-              <button class="tools-panel__dot" type="button" aria-label="Mostrar Aprendiendo"></button>
             </div>
           </div>
 
@@ -517,15 +484,13 @@
         <!-- Para agregar otra red, copia un <li> y cambia href, ícono y texto -->
         <ul class="contact__links">
           <li>
-            <!-- TODO: subir el CV (ver la nota en Presentación) -->
-            <a class="contact-link" href="assets/cv/Kevin-Arenas-Cancapa-CV.pdf" download>
+            <a class="contact-link" href="assets/cv/cv-kev.pdf" download>
               <svg class="icon" viewBox="0 0 640 640" aria-hidden="true" focusable="false"><!--!Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path d="M352 96C352 78.3 337.7 64 320 64C302.3 64 288 78.3 288 96L288 306.7L246.6 265.3C234.1 252.8 213.8 252.8 201.3 265.3C188.8 277.8 188.8 298.1 201.3 310.6L297.3 406.6C309.8 419.1 330.1 419.1 342.6 406.6L438.6 310.6C451.1 298.1 451.1 277.8 438.6 265.3C426.1 252.8 405.8 252.8 393.3 265.3L352 306.7L352 96zM160 384C124.7 384 96 412.7 96 448L96 480C96 515.3 124.7 544 160 544L480 544C515.3 544 544 515.3 544 480L544 448C544 412.7 515.3 384 480 384L433.1 384L376.5 440.6C345.3 471.8 294.6 471.8 263.4 440.6L206.9 384L160 384zM464 440C477.3 440 488 450.7 488 464C488 477.3 477.3 488 464 488C450.7 488 440 477.3 440 464C440 450.7 450.7 440 464 440z"/></svg>
               <span class="visually-hidden-mobile">Descargar CV</span>
             </a>
           </li>
           <li>
-            <!-- TODO: enlace de LinkedIn -->
-            <a class="contact-link" href="TODO">
+            <a class="contact-link" href="https://www.linkedin.com/in/kevin-arenas-cancapa">
               <svg class="icon" viewBox="0 0 640 640" aria-hidden="true" focusable="false"><!--!Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path d="M512 96L127.9 96C110.3 96 96 110.5 96 128.3L96 511.7C96 529.5 110.3 544 127.9 544L512 544C529.6 544 544 529.5 544 511.7L544 128.3C544 110.5 529.6 96 512 96zM231.4 480L165 480L165 266.2L231.5 266.2L231.5 480L231.4 480zM198.2 160C219.5 160 236.7 177.2 236.7 198.5C236.7 219.8 219.5 237 198.2 237C176.9 237 159.7 219.8 159.7 198.5C159.7 177.2 176.9 160 198.2 160zM480.3 480L413.9 480L413.9 376C413.9 351.2 413.4 319.3 379.4 319.3C344.8 319.3 339.5 346.3 339.5 374.2L339.5 480L273.1 480L273.1 266.2L336.8 266.2L336.8 295.4L337.7 295.4C346.6 278.6 368.3 260.9 400.6 260.9C467.8 260.9 480.3 305.2 480.3 362.8L480.3 480z"/></svg>
               <span class="visually-hidden-mobile">LinkedIn</span>
             </a>

@@ -68,6 +68,7 @@
 .site-header__name {
   display: inline-flex;
   align-items: center;
+  gap: var(--space-3);          /* 12 px entre el logo y el nombre */
   min-height: 44px;             /* área táctil mínima */
   color: var(--color-text-strong);
   font-size: var(--font-brand);
@@ -78,6 +79,14 @@
 .site-header__name:hover {
   color: var(--color-text-strong);
   text-decoration: underline;
+}
+
+/* Logo "KA" (el mismo archivo del favicon) a la izquierda del nombre.
+   alt="" en el HTML: el enlace ya se llama "Kevin Arenas". */
+.site-header__logo {
+  width: var(--header-logo-size);
+  height: var(--header-logo-size);
+  flex-shrink: 0;               /* no se encoge si falta espacio */
 }
 
 
