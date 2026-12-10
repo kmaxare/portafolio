@@ -246,38 +246,55 @@
 
 
 /* ---------- 7. Presentación (hero) ----------
-   Celular: foto arriba, texto abajo.
-   Escritorio: foto cuadrada a la izquierda, texto a la derecha (como en Figma). */
-/* En celular todo está más compacto para que, al abrir la página,
+   Celular: foto al lado del título; párrafo, ubicación y botones debajo,
+   a todo el ancho.
+   Escritorio: foto cuadrada a la izquierda, texto a la derecha (como en Figma).
+   En celular todo está más compacto para que, al abrir la página,
    se vea completa la presentación hasta los botones sin deslizar. */
 .hero {
   padding-block-start: var(--space-6);  /* 24 px arriba en celular (en vez de 48) */
 }
 
+/* Cuadrícula con áreas con nombre: cada pieza se ubica por su nombre. */
 .hero__inner {
   display: grid;
-  gap: var(--space-5);          /* 20 px entre foto y texto en celular */
-  align-items: center;
+  grid-template-columns: auto 1fr;      /* foto (su tamaño) | título (el resto) */
+  grid-template-areas:
+    "foto      titulo"
+    "parrafo   parrafo"
+    "ubicacion ubicacion"
+    "botones   botones";
+  column-gap: var(--space-6);   /* 24 px: deja sitio al bloque verde de la foto */
+  row-gap: var(--space-5);      /* 20 px entre filas */
+  align-items: center;          /* foto y título centrados entre sí */
+}
+
+/* display: contents hace que este div "desaparezca" para la maquetación:
+   sus hijos (título, párrafo, ubicación, botones) pasan a ser piezas
+   directas de la cuadrícula de arriba. Solo en celular. */
+.hero__text {
+  display: contents;
 }
 
 .hero__media {
-  order: -1;                    /* la foto va primero (arriba en celular, izquierda en escritorio) */
-  justify-self: center;         /* centrada en celular */
-  width: 100%;
-  max-width: 10rem;             /* foto de 160 px en celular */
+  grid-area: foto;
+  width: var(--hero-photo-size-mobile);
 }
+
+.hero h1 {
+  grid-area: titulo;
+  font-size: var(--hero-title-size-mobile);
+}
+
+.hero__intro   { grid-area: parrafo; }
+.hero__meta    { grid-area: ubicacion; }
+.hero__actions { grid-area: botones; }
 
 .hero__media img {
   width: 100%;
   aspect-ratio: 1 / 1;          /* foto cuadrada, como en Figma */
   object-fit: cover;
   box-shadow: var(--hero-photo-shadow);  /* bloque de color desplazado detrás */
-}
-
-.hero__text {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-5);
 }
 
 .hero__intro {
@@ -311,13 +328,28 @@
     padding-block-start: var(--space-10);  /* vuelve a 96 px, como las demás secciones */
   }
 
+  /* Dos áreas: foto | bloque de texto completo */
   .hero__inner {
     grid-template-columns: 16rem 1fr;  /* foto de 256 px | texto ocupa el resto */
+    grid-template-areas: "foto texto";
     gap: var(--space-7);
   }
 
+  /* El bloque de texto vuelve a ser una caja: sus hijos se apilan dentro
+     y sus grid-area de celular dejan de aplicar. */
+  .hero__text {
+    grid-area: texto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
   .hero__media {
-    max-width: none;            /* la foto llena su columna de 256 px */
+    width: auto;                /* la foto llena su columna de 256 px */
+  }
+
+  .hero h1 {
+    font-size: var(--font-h1);  /* tamaño normal del título */
   }
 
   .hero__intro {

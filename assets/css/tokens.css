@@ -224,6 +224,11 @@
 
   /* Foto de la presentación: bloque verde desplazado detrás (eco de las formas) */
   --hero-photo-shadow: var(--space-3) var(--space-3) 0 var(--principal-300);
+  /* Tamaño de la foto en celular: crece con la pantalla, entre 96 y 144 px */
+  --hero-photo-size-mobile: clamp(6rem, 30vw, 9rem);
+  /* Título más chico en celular para que quepa al lado de la foto
+     ("desarrollador" a 34 px no entra en ~200 px de ancho) */
+  --hero-title-size-mobile: 1.75rem;            /* 28 px */
 
   /* Flechas del carrusel de casos (círculos del color de acción) */
   --carousel-button-bg: var(--color-action);
