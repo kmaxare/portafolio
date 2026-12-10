@@ -248,9 +248,15 @@
 /* ---------- 7. Presentación (hero) ----------
    Celular: foto arriba, texto abajo.
    Escritorio: foto cuadrada a la izquierda, texto a la derecha (como en Figma). */
+/* En celular todo está más compacto para que, al abrir la página,
+   se vea completa la presentación hasta los botones sin deslizar. */
+.hero {
+  padding-block-start: var(--space-6);  /* 24 px arriba en celular (en vez de 48) */
+}
+
 .hero__inner {
   display: grid;
-  gap: var(--space-7);
+  gap: var(--space-5);          /* 20 px entre foto y texto en celular */
   align-items: center;
 }
 
@@ -258,13 +264,10 @@
   order: -1;                    /* la foto va primero (arriba en celular, izquierda en escritorio) */
   justify-self: center;         /* centrada en celular */
   width: 100%;
-  max-width: 20rem;
+  max-width: 10rem;             /* foto de 160 px en celular */
 }
 
-/* ".hero__media .placeholder" (dos clases) gana a ".placeholder" de
-   components.css, que se carga después y usa 16 / 10. */
-.hero__media img,
-.hero__media .placeholder {
+.hero__media img {
   width: 100%;
   aspect-ratio: 1 / 1;          /* foto cuadrada, como en Figma */
   object-fit: cover;
@@ -279,7 +282,7 @@
 
 .hero__intro {
   max-width: var(--measure);    /* líneas cómodas de leer */
-  font-size: 1.125rem;
+  font-size: var(--font-body);  /* 16 px en celular: menos líneas */
 }
 
 .hero__meta {
@@ -287,27 +290,46 @@
   font-weight: 500;
 }
 
-/* Celular: botones centrados, uno debajo del otro. Escritorio: en fila. */
+/* Botones en fila y centrados, también en celular.
+   flex-wrap: si la pantalla es muy angosta, el segundo baja a otra línea
+   en vez de desbordar. */
 .hero__actions {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
   gap: var(--space-3);
 }
 
+/* En celular, un poco menos de relleno lateral para que ambos quepan en 360 px */
+.hero__actions .button {
+  padding-inline: var(--space-4);
+}
+
 @media (min-width: 768px) {
+  .hero {
+    padding-block-start: var(--space-10);  /* vuelve a 96 px, como las demás secciones */
+  }
+
   .hero__inner {
     grid-template-columns: 16rem 1fr;  /* foto de 256 px | texto ocupa el resto */
     gap: var(--space-7);
   }
 
   .hero__media {
-    max-width: none;
+    max-width: none;            /* la foto llena su columna de 256 px */
+  }
+
+  .hero__intro {
+    font-size: 1.125rem;        /* 18 px en escritorio */
   }
 
   .hero__actions {
-    flex-direction: row;
-    align-items: center;
+    justify-content: flex-start;  /* alineados a la izquierda, junto al texto */
+  }
+
+  .hero__actions .button {
+    padding-inline: var(--space-6);  /* relleno normal del botón */
   }
 }
 
