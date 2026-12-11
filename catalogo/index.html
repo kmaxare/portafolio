@@ -137,7 +137,7 @@
       <p class="catalog__description"><code>&lt;a&gt;</code> si lleva a otra página o archivo; <code>&lt;button&gt;</code> si hace una acción. Variantes: <code>button--primary</code>, <code>button--ghost</code>, <code>button--outline</code>. Prueba pasar el mouse, presionar y navegar con Tab.</p>
       <div class="catalog__example">
         <!-- primary: acción principal. download = descarga el archivo -->
-        <a class="button button--primary" href="../assets/cv/Kevin-Arenas-Cancapa-CV.pdf" download>
+        <a class="button button--primary" href="../assets/cv/cv-kev.pdf" download="Kevin-Arenas-Cancapa-CV.pdf">
           <svg class="icon" viewBox="0 0 640 640" aria-hidden="true" focusable="false"><!--!Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path d="M352 96C352 78.3 337.7 64 320 64C302.3 64 288 78.3 288 96L288 306.7L246.6 265.3C234.1 252.8 213.8 252.8 201.3 265.3C188.8 277.8 188.8 298.1 201.3 310.6L297.3 406.6C309.8 419.1 330.1 419.1 342.6 406.6L438.6 310.6C451.1 298.1 451.1 277.8 438.6 265.3C426.1 252.8 405.8 252.8 393.3 265.3L352 306.7L352 96zM160 384C124.7 384 96 412.7 96 448L96 480C96 515.3 124.7 544 160 544L480 544C515.3 544 544 515.3 544 480L544 448C544 412.7 515.3 384 480 384L433.1 384L376.5 440.6C345.3 471.8 294.6 471.8 263.4 440.6L206.9 384L160 384zM464 440C477.3 440 488 450.7 488 464C488 477.3 477.3 488 464 488C450.7 488 440 477.3 440 464C440 450.7 450.7 440 464 440z"/></svg>
           Descargar CV
         </a>
@@ -309,6 +309,9 @@
       <h2 id="c-timeline-item">timeline-item</h2>
       <p class="catalog__description">Un cargo de la línea de tiempo, dentro de <code>&lt;ol class="timeline"&gt;</code>. Desde 768 px las fechas van en una columna a la izquierda de la línea. Para agregar un cargo, copia un <code>&lt;li&gt;</code>; el más reciente va primero.</p>
       <div class="catalog__example catalog__example--column">
+        <!-- En index.html la línea de tiempo va debajo del h3 del empleador:
+             así los títulos siguen el orden h2 → h3 → h4, sin saltos. -->
+        <h3>Universidad Adventista de Chile</h3>
         <ol class="timeline" style="width: 100%">
           <li class="timeline-item">
             <p class="timeline-item__dates">sep. 2025 – oct. 2026</p>
